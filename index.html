@@ -76,8 +76,9 @@ footer{margin:30px 0 24px;text-align:center;color:var(--muted);font-size:12.5px}
 .modal .x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--muted)}
 .start{text-align:center;padding:34px 22px}
 .start h2{font-size:26px}
-.drop{margin:22px auto 6px;max-width:560px;border:2px dashed #B9C3D6;border-radius:6px;padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;background:#F7F9FC;transition:.15s}
-.drop.over{border-color:var(--navy);background:#E9EEF7}
+.drop{margin:26px auto 0;display:flex;justify-content:center}
+.drop.over .btn{outline:3px dashed var(--gold);outline-offset:6px}
+.start .fields{max-width:900px;margin:16px auto 0;text-align:left}
 .btn.big{font-size:16px;padding:14px 26px}
 .start .msg{text-align:left;max-width:760px;margin-left:auto;margin-right:auto}
 details.more{margin:22px auto 0;max-width:900px;text-align:left;border-top:1px solid var(--line)}
@@ -95,42 +96,19 @@ section[hidden]{display:none!important}
 </div></header>
 <main class="wrap">
   <section class="card start" id="data">
-    <h2>Importez le répertoire des salariés</h2>
-    <p class="sub">Le fichier Excel habituel, mis à jour. Rien n'est envoyé : tout reste sur cet ordinateur.</p>
-    <div class="drop" id="drop">
-      <button class="btn pri big" type="button" id="btnImport">Choisir le fichier Excel</button>
-      <span class="sub">ou glissez-le ici</span>
-    </div>
-    <input class="file" type="file" id="fileData" accept=".csv,.txt,.tsv,.xlsx,.xls">
-    <input class="file" type="file" id="fileJson" accept=".json,application/json">
-    <div class="msg" id="msgData"></div>
-    <details class="more" id="more">
-      <summary>Options et aide</summary>
-      <div class="in">
-        <div class="fields">
+    <h2>En-tête de l'organigramme</h2>
+    <div class="fields">
       <div><label for="fClient">Entreprise</label><input type="text" id="fClient" value="SPE"></div>
       <div><label for="fDate">Date du document</label><input type="date" id="fDate"></div>
       <div><label for="fTitre">Titre</label><input type="text" id="fTitre" value="Organigramme"></div>
     </div>
-        <div class="row" style="margin-top:16px">
-          <button class="btn sm" type="button" id="btnExample">Voir un exemple (données fictives)</button>
-          <button class="btn sm" type="button" id="btnOpen">Rouvrir une sauvegarde (.json)</button>
-          <button class="btn sm" type="button" id="btnTplX">Modèle Excel vierge</button>
-          <button class="btn sm" type="button" id="btnTplC">Modèle CSV vierge</button>
-        </div>
-        <p class="sub" style="margin-top:14px"><b>Colonnes attendues</b></p>
-        <table class="spec">
-      <tr><th>Colonne</th><th>Contenu attendu</th></tr>
-      <tr><td>Nom</td><td>Nom de famille</td></tr>
-      <tr><td>Prénom</td><td>Prénom</td></tr>
-      <tr><td>Manager (N+1)</td><td>Prénom et NOM du responsable direct, écrits comme dans les colonnes Nom et Prénom. « - » pour le Directeur général.</td></tr>
-      <tr><td>Poste</td><td>Intitulé du poste</td></tr>
-      <tr><td>Hiérarchie</td><td>N, N-1, N-2 … N-8 : détermine la bande où la personne apparaît</td></tr>
-      <tr><td>Famille de métiers</td><td>Reprise dans l'info-bulle des cartes, la liste enrichie et le tri des équipes</td></tr>
-    </table>
-        <p class="sub" style="margin-top:8px">Séparateur point-virgule, virgule ou tabulation ; encodage UTF-8 ou Windows. Les noms de managers légèrement différents (faute de frappe, ordre inversé, nom seul) sont rapprochés automatiquement et signalés pour confirmation.</p>
-      </div>
-    </details>
+    <div class="drop" id="drop">
+      <button class="btn pri big" type="button" id="btnImport">Importer le fichier Excel</button>
+    </div>
+    <input class="file" type="file" id="fileData" accept=".csv,.txt,.tsv,.xlsx,.xls">
+    <input class="file" type="file" id="fileJson" accept=".json,application/json">
+    <div class="msg" id="msgData"></div>
+    <div hidden><button type="button" id="btnExample"></button><button type="button" id="btnOpen"></button><button type="button" id="btnTplX"></button><button type="button" id="btnTplC"></button></div>
   </section>
 
   <section class="card after" id="diag" hidden>
