@@ -85,18 +85,39 @@ details.more{margin:22px auto 0;max-width:900px;text-align:left;border-top:1px s
 details.more summary{cursor:pointer;padding:12px 0 4px;color:var(--muted);font-size:13.5px;font-weight:600;text-align:center}
 details.more .in{padding-top:8px}
 section[hidden]{display:none!important}
+.hero{display:flex;gap:40px;align-items:center;justify-content:space-between}
+.hero h1{font-size:clamp(28px,3.6vw,40px);max-width:720px}
+svg.mini{width:300px;flex:none;background:#fff;border-radius:6px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px 18px;font-size:14px;color:var(--muted)}
+.how i{font-style:normal;display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.how b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:3px}
+.safe{margin-top:12px;text-align:center;font-size:13px;color:var(--olive)}
+@media(max-width:900px){.hero{flex-direction:column;align-items:flex-start}svg.mini{width:100%;max-width:360px}.how{grid-template-columns:1fr}}
 @media(max-width:800px){.fields{grid-template-columns:1fr}.recrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="eyebrow">SPE · Ressources humaines</div>
-  <h1>Mise à jour de l'organigramme</h1>
-  <p class="lead">Importez le répertoire Excel : l'organigramme A3 se construit tout seul, prêt à vérifier, modifier et imprimer.</p>
+<header class="top"><div class="wrap hero">
+  <div>
+    <div class="eyebrow">SPE · Ressources humaines</div>
+    <h1>L'organigramme de SPE, à jour en quelques minutes</h1>
+    <p class="lead">À partir du répertoire des salariés, cet outil dessine l'organigramme complet sur une page A3 : chaque niveau hiérarchique sur sa ligne, chaque équipe regroupée sous son manager, avec sa couleur.</p>
+  </div>
+  <svg class="mini" viewBox="0 0 300 176" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="0" y="0" width="300" height="38" rx="4" fill="#EEF1F6"/><rect x="0" y="0" width="26" height="38" rx="4" fill="#0D2B5E"/><text x="13" y="23" text-anchor="middle" font-family="Inter,Arial" font-size="9" font-weight="700" fill="#fff">N</text><rect x="34" y="5" width="74" height="28" rx="3" fill="#fff" stroke="#0D2B5E"/><rect x="34" y="5" width="74" height="7" rx="2" fill="#0D2B5E"/><rect x="38" y="15" width="18" height="14" rx="2" fill="#0D2B5E" opacity=".35"/><rect x="60" y="15" width="18" height="14" rx="2" fill="#0D2B5E" opacity=".35"/><rect x="82" y="15" width="18" height="14" rx="2" fill="#0D2B5E" opacity=".35"/><rect x="0" y="46" width="300" height="38" rx="4" fill="#F4F4F0"/><rect x="0" y="46" width="26" height="38" rx="4" fill="#0D2B5E"/><text x="13" y="69" text-anchor="middle" font-family="Inter,Arial" font-size="9" font-weight="700" fill="#fff">N-2</text><rect x="34" y="51" width="74" height="28" rx="3" fill="#fff" stroke="#C0392B"/><rect x="34" y="51" width="74" height="7" rx="2" fill="#C0392B"/><rect x="38" y="61" width="18" height="14" rx="2" fill="#C0392B" opacity=".35"/><rect x="60" y="61" width="18" height="14" rx="2" fill="#C0392B" opacity=".35"/><rect x="82" y="61" width="18" height="14" rx="2" fill="#C0392B" opacity=".35"/><rect x="114" y="51" width="52" height="28" rx="3" fill="#fff" stroke="#1F8A8A"/><rect x="114" y="51" width="52" height="7" rx="2" fill="#1F8A8A"/><rect x="118" y="61" width="18" height="14" rx="2" fill="#1F8A8A" opacity=".35"/><rect x="140" y="61" width="18" height="14" rx="2" fill="#1F8A8A" opacity=".35"/><rect x="0" y="92" width="300" height="38" rx="4" fill="#F4F4F0"/><rect x="0" y="92" width="26" height="38" rx="4" fill="#0D2B5E"/><text x="13" y="115" text-anchor="middle" font-family="Inter,Arial" font-size="9" font-weight="700" fill="#fff">N-4</text><rect x="34" y="97" width="118" height="28" rx="3" fill="#fff" stroke="#D9822B"/><rect x="34" y="97" width="118" height="7" rx="2" fill="#D9822B"/><rect x="38" y="107" width="18" height="14" rx="2" fill="#D9822B" opacity=".35"/><rect x="60" y="107" width="18" height="14" rx="2" fill="#D9822B" opacity=".35"/><rect x="82" y="107" width="18" height="14" rx="2" fill="#D9822B" opacity=".35"/><rect x="104" y="107" width="18" height="14" rx="2" fill="#D9822B" opacity=".35"/><rect x="126" y="107" width="18" height="14" rx="2" fill="#D9822B" opacity=".35"/><rect x="158" y="97" width="96" height="28" rx="3" fill="#fff" stroke="#6A4C93"/><rect x="158" y="97" width="96" height="7" rx="2" fill="#6A4C93"/><rect x="162" y="107" width="18" height="14" rx="2" fill="#6A4C93" opacity=".35"/><rect x="184" y="107" width="18" height="14" rx="2" fill="#6A4C93" opacity=".35"/><rect x="206" y="107" width="18" height="14" rx="2" fill="#6A4C93" opacity=".35"/><rect x="228" y="107" width="18" height="14" rx="2" fill="#6A4C93" opacity=".35"/><rect x="0" y="138" width="300" height="38" rx="4" fill="#F4F4F0"/><rect x="0" y="138" width="26" height="38" rx="4" fill="#0D2B5E"/><text x="13" y="161" text-anchor="middle" font-family="Inter,Arial" font-size="9" font-weight="700" fill="#fff">N-8</text><rect x="34" y="143" width="140" height="28" rx="3" fill="#fff" stroke="#2F6DB5"/><rect x="34" y="143" width="140" height="7" rx="2" fill="#2F6DB5"/><rect x="38" y="153" width="18" height="14" rx="2" fill="#2F6DB5" opacity=".35"/><rect x="60" y="153" width="18" height="14" rx="2" fill="#2F6DB5" opacity=".35"/><rect x="82" y="153" width="18" height="14" rx="2" fill="#2F6DB5" opacity=".35"/><rect x="104" y="153" width="18" height="14" rx="2" fill="#2F6DB5" opacity=".35"/><rect x="126" y="153" width="18" height="14" rx="2" fill="#2F6DB5" opacity=".35"/><rect x="148" y="153" width="18" height="14" rx="2" fill="#2F6DB5" opacity=".35"/><rect x="180" y="143" width="118" height="28" rx="3" fill="#fff" stroke="#1F8A8A"/><rect x="180" y="143" width="118" height="7" rx="2" fill="#1F8A8A"/><rect x="184" y="153" width="18" height="14" rx="2" fill="#1F8A8A" opacity=".35"/><rect x="206" y="153" width="18" height="14" rx="2" fill="#1F8A8A" opacity=".35"/><rect x="228" y="153" width="18" height="14" rx="2" fill="#1F8A8A" opacity=".35"/><rect x="250" y="153" width="18" height="14" rx="2" fill="#1F8A8A" opacity=".35"/><rect x="272" y="153" width="18" height="14" rx="2" fill="#1F8A8A" opacity=".35"/></svg>
 </div></header>
+<div class="wrap">
+  <div class="how">
+    <div><i>1</i><b>Mettez à jour le répertoire</b>Dans le fichier Excel habituel : arrivées, départs, changements de poste ou de manager.</div>
+    <div><i>2</i><b>Importez-le ici</b>L'organigramme se construit tout seul. Les liens douteux sont signalés.</div>
+    <div><i>3</i><b>Ajustez et imprimez</b>Cliquez sur une case pour corriger un poste ou un rattachement, puis exportez le PDF A3.</div>
+  </div>
+  <p class="safe">Vos données restent sur cet ordinateur : le fichier est lu par votre navigateur, rien n'est envoyé ni conservé en ligne.</p>
+</div>
 <main class="wrap">
   <section class="card start" id="data">
-    <h2>En-tête de l'organigramme</h2>
+    <h2>Préparez votre organigramme</h2>
+    <p class="sub">Ces informations figurent en haut de la planche imprimée.</p>
     <div class="fields">
       <div><label for="fClient">Entreprise</label><input type="text" id="fClient" value="SPE"></div>
       <div><label for="fDate">Date du document</label><input type="date" id="fDate"></div>
