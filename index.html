@@ -74,6 +74,16 @@ footer{margin:30px 0 24px;text-align:center;color:var(--muted);font-size:12.5px}
 .modal h3{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--navy);margin-bottom:8px}
 .modal label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:12px 0 4px}
 .modal .x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--muted)}
+.start{text-align:center;padding:34px 22px}
+.start h2{font-size:26px}
+.drop{margin:22px auto 6px;max-width:560px;border:2px dashed #B9C3D6;border-radius:6px;padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;background:#F7F9FC;transition:.15s}
+.drop.over{border-color:var(--navy);background:#E9EEF7}
+.btn.big{font-size:16px;padding:14px 26px}
+.start .msg{text-align:left;max-width:760px;margin-left:auto;margin-right:auto}
+details.more{margin:22px auto 0;max-width:900px;text-align:left;border-top:1px solid var(--line)}
+details.more summary{cursor:pointer;padding:12px 0 4px;color:var(--muted);font-size:13.5px;font-weight:600;text-align:center}
+details.more .in{padding-top:8px}
+section[hidden]{display:none!important}
 @media(max-width:800px){.fields{grid-template-columns:1fr}.recrow{grid-template-columns:1fr}}
 </style>
 </head>
@@ -81,33 +91,35 @@ footer{margin:30px 0 24px;text-align:center;color:var(--muted);font-size:12.5px}
 <header class="top"><div class="wrap">
   <div class="eyebrow">SPE · Ressources humaines</div>
   <h1>Mise à jour de l'organigramme</h1>
-  <p class="lead">Mettez à jour le répertoire des salariés dans Excel, importez-le ici : l'organigramme se reconstruit et se prépare pour l'impression sur une page A3, sans ressaisie.</p>
-  <ol class="steps"><li>Mettre à jour le répertoire Excel</li><li>L'importer ci-dessous</li><li>Vérifier les contrôles</li><li>Exporter le PDF A3</li></ol>
+  <p class="lead">Importez le répertoire Excel : l'organigramme A3 se construit tout seul, prêt à vérifier, modifier et imprimer.</p>
 </div></header>
 <main class="wrap">
-  <section class="card" id="doc">
-    <h2>1. En-tête de l'organigramme</h2>
-    <p class="sub">Repris en en-tête de la planche, dans le pied de page et dans le nom du fichier. La date se met par défaut au jour de la mise à jour.</p>
-    <div class="fields">
+  <section class="card start" id="data">
+    <h2>Importez le répertoire des salariés</h2>
+    <p class="sub">Le fichier Excel habituel, mis à jour. Rien n'est envoyé : tout reste sur cet ordinateur.</p>
+    <div class="drop" id="drop">
+      <button class="btn pri big" type="button" id="btnImport">Choisir le fichier Excel</button>
+      <span class="sub">ou glissez-le ici</span>
+    </div>
+    <input class="file" type="file" id="fileData" accept=".csv,.txt,.tsv,.xlsx,.xls">
+    <input class="file" type="file" id="fileJson" accept=".json,application/json">
+    <div class="msg" id="msgData"></div>
+    <details class="more" id="more">
+      <summary>Options et aide</summary>
+      <div class="in">
+        <div class="fields">
       <div><label for="fClient">Entreprise</label><input type="text" id="fClient" value="SPE"></div>
       <div><label for="fDate">Date du document</label><input type="date" id="fDate"></div>
       <div><label for="fTitre">Titre</label><input type="text" id="fTitre" value="Organigramme"></div>
     </div>
-  </section>
-
-  <section class="card" id="data">
-    <h2>2. Le répertoire des salariés</h2>
-    <p class="sub">Le fichier Excel de référence : une ligne de titre, les en-têtes en ligne 2, puis une ligne par salarié. Pour une arrivée, un départ ou un changement de manager, modifiez ce fichier puis réimportez-le. Les données restent dans votre navigateur : rien n'est envoyé ni enregistré.</p>
-    <div class="row" style="margin-top:14px">
-      <button class="btn pri" type="button" id="btnImport">Importer le répertoire à jour</button>
-      <button class="btn" type="button" id="btnTplX">Modèle Excel (.xlsx)</button>
-      <button class="btn" type="button" id="btnTplC">Modèle CSV (.csv)</button>
-      <button class="btn" type="button" id="btnExample">Voir un exemple (données fictives)</button>
-      <button class="btn" type="button" id="btnOpen">Rouvrir une sauvegarde (.json)</button>
-      <input class="file" type="file" id="fileData" accept=".csv,.txt,.tsv,.xlsx,.xls">
-      <input class="file" type="file" id="fileJson" accept=".json,application/json">
-    </div>
-    <table class="spec">
+        <div class="row" style="margin-top:16px">
+          <button class="btn sm" type="button" id="btnExample">Voir un exemple (données fictives)</button>
+          <button class="btn sm" type="button" id="btnOpen">Rouvrir une sauvegarde (.json)</button>
+          <button class="btn sm" type="button" id="btnTplX">Modèle Excel vierge</button>
+          <button class="btn sm" type="button" id="btnTplC">Modèle CSV vierge</button>
+        </div>
+        <p class="sub" style="margin-top:14px"><b>Colonnes attendues</b></p>
+        <table class="spec">
       <tr><th>Colonne</th><th>Contenu attendu</th></tr>
       <tr><td>Nom</td><td>Nom de famille</td></tr>
       <tr><td>Prénom</td><td>Prénom</td></tr>
@@ -116,11 +128,12 @@ footer{margin:30px 0 24px;text-align:center;color:var(--muted);font-size:12.5px}
       <tr><td>Hiérarchie</td><td>N, N-1, N-2 … N-8 : détermine la bande où la personne apparaît</td></tr>
       <tr><td>Famille de métiers</td><td>Reprise dans l'info-bulle des cartes, la liste enrichie et le tri des équipes</td></tr>
     </table>
-    <p class="sub" style="margin-top:8px">Séparateur point-virgule, virgule ou tabulation ; encodage UTF-8 ou Windows. Les noms de managers légèrement différents (faute de frappe, ordre inversé, nom seul) sont rapprochés automatiquement et signalés pour confirmation.</p>
-    <div class="msg" id="msgData"></div>
+        <p class="sub" style="margin-top:8px">Séparateur point-virgule, virgule ou tabulation ; encodage UTF-8 ou Windows. Les noms de managers légèrement différents (faute de frappe, ordre inversé, nom seul) sont rapprochés automatiquement et signalés pour confirmation.</p>
+      </div>
+    </details>
   </section>
 
-  <section class="card" id="diag">
+  <section class="card after" id="diag" hidden>
     <h2>3. Contrôles <span class="badge" id="exBadge" style="display:none">Données fictives</span></h2>
     <p class="sub">Vérifiez les liens hiérarchiques avant d'imprimer : un manager mal rapproché déplace toute une équipe.</p>
     <div class="kpis" id="kpis"></div>
@@ -131,7 +144,7 @@ footer{margin:30px 0 24px;text-align:center;color:var(--muted);font-size:12.5px}
     </details>
   </section>
 
-  <section class="card" id="sheetCard">
+  <section class="card after" id="sheetCard" hidden>
     <h2>4. La planche A3</h2>
     <p class="sub">Aperçu fidèle de ce qui sera exporté. Le N et ses N-1 en haut, puis une bande par niveau de la colonne Hiérarchie : tous les N-2, puis tous les N-3, etc. Les couleurs se règlent ci-dessous. Dans chaque bande, les personnes sont regroupées par équipe sous le nom de leur manager. La famille de métiers figure dans l'info-bulle de chaque carte et dans la liste enrichie.</p>
     <div class="opts">
@@ -152,7 +165,7 @@ footer{margin:30px 0 24px;text-align:center;color:var(--muted);font-size:12.5px}
     </div>
   </section>
 
-  <section class="card" id="exp">
+  <section class="card after" id="exp" hidden>
     <h2>5. Exports</h2>
     <div class="row" style="margin-top:12px">
       <button class="btn pri" type="button" id="xPdf">PDF A3 paysage</button>
@@ -510,6 +523,7 @@ function render(){
     $('metric').innerHTML='<b>'+o.pages.length+' page'+(o.pages.length>1?'s':'')+' A3</b> · '+o.bands.length+' strate'+(o.bands.length>1?'s':'')+' · taille du texte à l\'impression : nom <b>'+o.pt.name.toFixed(1).replace('.',',')+' pt</b>, poste '+o.pt.poste.toFixed(1).replace('.',',')+' pt'+(o.pages.length>1?' (page la plus dense)':'')+'.'+(warn?' <span style="color:#8C2F39">Texte petit pour une lecture confortable : choisissez « Plusieurs pages A3 ».</span>':'');
   }
   fr.scrollTop=st;fr.scrollLeft=sl;
+  ['diag','sheetCard','exp'].forEach(function(id){$(id).hidden=!S.emps.length});
   renderDiag(o.tree);renderRec();renderChanges();
 }
 function names(list,max){max=max||5;return list.slice(0,max).map(function(e){return esc(fullName(e))}).join(', ')+(list.length>max?' et '+(list.length-max)+' autre(s)':'')}
@@ -724,6 +738,7 @@ function readFile(file){
   rd.readAsArrayBuffer(file);
 }
 $('btnImport').onclick=function(){$('fileData').click()};
+(function(){var dz=$('drop');['dragenter','dragover'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.add('over')})});['dragleave','drop'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.remove('over')})});dz.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)readFile(f)});})();
 $('fileData').onchange=function(){readFile(this.files[0]);this.value=''};
 
 /* ---------- modèles ---------- */
