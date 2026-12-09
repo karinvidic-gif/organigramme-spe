@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organigramme SPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D2B5E;--sage:#9BA88D;--gold:#C9A84C;--olive:#4A6741;--ink:#1B2130;--paper:#F5F4EF;--panel:#FFFFFF;--line:#DAD8CE;--muted:#667085;--bad:#8C2F39;--serif:'Newsreader',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:var(--navy);color:#fff;padding:34px 0 30px;border-bottom:5px solid var(--gold)}
+.eyebrow{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4vw,38px);line-height:1.15}
+.lead{margin-top:10px;max-width:760px;color:#CCD5E6;font-size:15.5px}
+.btn{font:600 13px var(--sans);padding:10px 16px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:3px;cursor:pointer;display:inline-block;line-height:1.3}
+.btn:hover{background:var(--navy);color:#fff}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.pri:hover{background:#091F45}
+.btn.sm{padding:6px 11px;font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px;margin-top:20px}
+section.card h2{font-family:var(--serif);font-weight:500;font-size:21px;margin-bottom:3px;color:var(--navy)}
+.sub{color:var(--muted);font-size:13.5px}
+.file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.msg{font-size:13px;margin-top:12px;padding:9px 12px;border-left:3px solid var(--olive);background:#E8EFE5;color:#2D4527;border-radius:2px;display:none}
+.msg.err{border-color:var(--bad);background:#F4E3E4;color:#6B2029}
+.msg.warn{border-color:#B4772A;background:#F7EEDD;color:#6B4A18}
+.msg ul{margin:6px 0 0 18px}
+.spec{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+.spec th,.spec td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.spec th{background:var(--paper)}
+.fields{display:grid;grid-template-columns:2fr 1fr 2fr;gap:12px;margin-top:14px}
+.fields label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+input[type=text],input[type=date],input[type=search],select{font:400 14px var(--sans);padding:9px 10px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);width:100%;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:10px 14px}
+.kpi b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.1;color:var(--navy)}
+.kpi span{font-size:12px;color:var(--muted)}
+.flags{margin-top:14px;display:grid;gap:8px}
+.flag{background:#fff;border:1px solid var(--line);border-left:4px solid #B4772A;border-radius:3px;padding:9px 14px;font-size:13.5px}
+.flag.info{border-left-color:var(--navy)}
+.flag.ok{border-left-color:var(--olive)}
+.flag b{display:block;margin-bottom:1px}
+.flag small{color:var(--muted)}
+details.rec{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:3px}
+details.rec summary{cursor:pointer;padding:11px 14px;font-weight:600;font-size:14px}
+details.rec .in{padding:4px 14px 14px}
+.recrow{display:grid;grid-template-columns:1.2fr 90px 1.4fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.st{font:600 11px var(--sans);border-radius:99px;padding:2px 9px;text-align:center}
+.st.fuzzy{background:#F7EEDD;color:#6B4A18}.st.absent{background:#F4E3E4;color:#6B2029}.st.manual{background:#E8EFE5;color:#2D4527}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:14px}
+.opts>div{min-width:150px}
+.opts label.l{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;padding-bottom:9px}
+.frame{margin-top:14px;border:1px solid var(--line);background:#E9E8E1;border-radius:3px;overflow:auto;max-height:78vh;padding:14px}
+.frame svg.sheet{display:block;background:#fff;box-shadow:0 2px 14px rgba(13,43,94,.18);margin:0 auto}
+.metric{margin-top:10px;font-size:13px}
+footer{margin:30px 0 24px;text-align:center;color:var(--muted);font-size:12.5px}
+.badge{display:inline-block;font:600 11px var(--sans);background:#F7EEDD;color:#6B4A18;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:3px;font-size:13px;display:none;z-index:60}
+.steps{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;padding-left:18px;color:#fff;font-size:14px;font-weight:600}.steps li::marker{color:var(--gold)}
+.tip{margin-top:10px;font-size:13.5px;background:#FFF8E6;border-left:3px solid var(--gold);padding:8px 12px;border-radius:2px}
+.frame svg [data-id]{cursor:pointer}
+.frame svg [data-id]:hover>rect:first-of-type{stroke-width:4}
+.chg{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font-size:13.5px}
+.chg ul{margin:8px 0 0 18px}.chg li{margin:3px 0}.chg a{color:var(--navy);cursor:pointer;text-decoration:underline}
+.ovl{position:fixed;inset:0;background:rgba(13,43,94,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.ovl.on{display:flex}
+.modal{background:#fff;border-radius:4px;max-width:480px;width:100%;padding:24px;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.modal h3{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--navy);margin-bottom:8px}
+.modal label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:12px 0 4px}
+.modal .x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--muted)}
+@media(max-width:800px){.fields{grid-template-columns:1fr}.recrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">SPE · Ressources humaines</div>
+  <h1>Mise à jour de l'organigramme</h1>
+  <p class="lead">Mettez à jour le répertoire des salariés dans Excel, importez-le ici : l'organigramme se reconstruit et se prépare pour l'impression sur une page A3, sans ressaisie.</p>
+  <ol class="steps"><li>Mettre à jour le répertoire Excel</li><li>L'importer ci-dessous</li><li>Vérifier les contrôles</li><li>Exporter le PDF A3</li></ol>
+</div></header>
+<main class="wrap">
+  <section class="card" id="doc">
+    <h2>1. En-tête de l'organigramme</h2>
+    <p class="sub">Repris en en-tête de la planche, dans le pied de page et dans le nom du fichier. La date se met par défaut au jour de la mise à jour.</p>
+    <div class="fields">
+      <div><label for="fClient">Entreprise</label><input type="text" id="fClient" value="SPE"></div>
+      <div><label for="fDate">Date du document</label><input type="date" id="fDate"></div>
+      <div><label for="fTitre">Titre</label><input type="text" id="fTitre" value="Organigramme"></div>
+    </div>
+  </section>
+
+  <section class="card" id="data">
+    <h2>2. Le répertoire des salariés</h2>
+    <p class="sub">Le fichier Excel de référence : une ligne de titre, les en-têtes en ligne 2, puis une ligne par salarié. Pour une arrivée, un départ ou un changement de manager, modifiez ce fichier puis réimportez-le. Les données restent dans votre navigateur : rien n'est envoyé ni enregistré.</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn pri" type="button" id="btnImport">Importer le répertoire à jour</button>
+      <button class="btn" type="button" id="btnTplX">Modèle Excel (.xlsx)</button>
+      <button class="btn" type="button" id="btnTplC">Modèle CSV (.csv)</button>
+      <button class="btn" type="button" id="btnExample">Voir un exemple (données fictives)</button>
+      <button class="btn" type="button" id="btnOpen">Rouvrir une sauvegarde (.json)</button>
+      <input class="file" type="file" id="fileData" accept=".csv,.txt,.tsv,.xlsx,.xls">
+      <input class="file" type="file" id="fileJson" accept=".json,application/json">
+    </div>
+    <table class="spec">
+      <tr><th>Colonne</th><th>Contenu attendu</th></tr>
+      <tr><td>Nom</td><td>Nom de famille</td></tr>
+      <tr><td>Prénom</td><td>Prénom</td></tr>
+      <tr><td>Manager (N+1)</td><td>Prénom et NOM du responsable direct, écrits comme dans les colonnes Nom et Prénom. « - » pour le Directeur général.</td></tr>
+      <tr><td>Poste</td><td>Intitulé du poste</td></tr>
+      <tr><td>Hiérarchie</td><td>N, N-1, N-2 … N-8 : détermine la bande où la personne apparaît</td></tr>
+      <tr><td>Famille de métiers</td><td>Reprise dans l'info-bulle des cartes, la liste enrichie et le tri des équipes</td></tr>
+    </table>
+    <p class="sub" style="margin-top:8px">Séparateur point-virgule, virgule ou tabulation ; encodage UTF-8 ou Windows. Les noms de managers légèrement différents (faute de frappe, ordre inversé, nom seul) sont rapprochés automatiquement et signalés pour confirmation.</p>
+    <div class="msg" id="msgData"></div>
+  </section>
+
+  <section class="card" id="diag">
+    <h2>3. Contrôles <span class="badge" id="exBadge" style="display:none">Données fictives</span></h2>
+    <p class="sub">Vérifiez les liens hiérarchiques avant d'imprimer : un manager mal rapproché déplace toute une équipe.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="flags" id="flags"></div>
+    <details class="rec" id="recWrap" style="display:none">
+      <summary id="recSum">Liens managers à confirmer</summary>
+      <div class="in" id="recList"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sheetCard">
+    <h2>4. La planche A3</h2>
+    <p class="sub">Aperçu fidèle de ce qui sera exporté. Le N et ses N-1 en haut, puis une bande par niveau de la colonne Hiérarchie : tous les N-2, puis tous les N-3, etc. Les couleurs se règlent ci-dessous. Dans chaque bande, les personnes sont regroupées par équipe sous le nom de leur manager. La famille de métiers figure dans l'info-bulle de chaque carte et dans la liste enrichie.</p>
+    <div class="opts">
+      <div><label class="l" for="oMode">Strates selon</label><select id="oMode"><option value="hier">La colonne Hiérarchie (N, N-1 ... N-8)</option><option value="depth">Les rattachements (N+1)</option></select></div>
+      <div><label class="l" for="oColor">Couleurs</label><select id="oColor"><option value="manager">Une couleur par manager (équipe)</option><option value="branch">Une couleur par N-1 (branche)</option><option value="level">Une couleur par niveau</option></select></div>
+      <div><label class="l" for="oPages">Mise en page</label><select id="oPages"><option value="one">Tout le monde sur une page A3</option><option value="multi">Plusieurs pages A3 (texte d'au moins 8 pt)</option></select></div>
+      <div><label class="l" for="oSort">Tri dans chaque équipe</label><select id="oSort"><option value="famille">Famille puis nom</option><option value="nom">Nom</option><option value="fichier">Ordre du fichier</option></select></div>
+      <div><label class="l" for="oZoom">Zoom de l'aperçu</label><select id="oZoom"><option value="1">Page entière</option><option value="2">200 %</option><option value="3">300 %</option><option value="4">400 %</option></select></div>
+      <div><label class="l" for="q">Repérer une personne</label><input type="search" id="q" placeholder="Nom, poste, famille"></div>
+    </div>
+    <p class="tip"><b>Modifier en ligne :</b> cliquez sur une case pour changer le poste, la hiérarchie ou le manager. La planche se recalcule aussitôt ; les cases modifiées portent la mention « modifié » (à l'écran seulement, pas sur le PDF).</p>
+    <div class="metric" id="metric"></div>
+    <div class="frame" id="frame"></div>
+    <div class="chg" id="chg">
+      <div class="row" style="justify-content:space-between"><b id="chgCount">Aucune modification</b>
+        <div class="row" id="chgActions" style="display:none"><button class="btn pri sm" type="button" id="chgExport">Exporter le répertoire mis à jour (.xlsx)</button><button class="btn sm" type="button" id="chgReset">Tout annuler</button></div></div>
+      <ul id="chgList"></ul>
+    </div>
+  </section>
+
+  <section class="card" id="exp">
+    <h2>5. Exports</h2>
+    <div class="row" style="margin-top:12px">
+      <button class="btn pri" type="button" id="xPdf">PDF A3 paysage</button>
+      <button class="btn" type="button" id="xPng">Image (PNG)</button>
+      <button class="btn" type="button" id="xRep">Répertoire mis à jour (.xlsx)</button>
+      <button class="btn" type="button" id="xCsv">Liste enrichie (CSV)</button>
+      <button class="btn" type="button" id="xJson">Sauvegarde (.json)</button>
+    </div>
+    <p class="sub" style="margin-top:8px">Le PDF est une image haute définition (300 points par pouce) : le texte n'y est pas sélectionnable. La sauvegarde contient les noms et postes, à conserver selon votre politique RGPD.</p>
+    <div class="msg" id="msgExp"></div>
+  </section>
+</main>
+<footer><div class="wrap">Les rattachements sont ceux déclarés dans la colonne Manager (N+1) du fichier source.<br>&copy; 2026. Tous droits réservés.</div></footer>
+<div class="ovl" id="editor" role="dialog" aria-modal="true" aria-labelledby="edName">
+  <div class="modal">
+    <button class="x" type="button" id="edX" aria-label="Fermer">&times;</button>
+    <div class="eyebrow" style="color:var(--gold)">Modifier la case</div>
+    <h3 id="edName"></h3>
+    <label for="edPoste">Poste</label><input type="text" id="edPoste">
+    <label for="edHier">Hiérarchie (bande sur la planche)</label><select id="edHier"></select>
+    <label for="edMgr">Manager (N+1)</label><select id="edMgr"></select>
+    <p class="sub" id="edOrig" style="margin-top:10px"></p>
+    <div class="row" style="margin-top:16px"><button class="btn pri" type="button" id="edSave">Enregistrer</button><button class="btn" type="button" id="edCancel">Annuler</button><button class="btn sm" type="button" id="edRevert" style="margin-left:auto">Rétablir l'origine</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+'use strict';
+var SW=4200, SH=2970, MARGIN=70;
+var CW=214, CH=42, IND=15, GAPY=5, COLGAP=18;
+var LEVEL_COL=['#0D2B5E','#2F5D8C','#4A6741','#7C9A6E','#C9A84C','#B5651D','#8C2F39','#5B4B6E'];
+var FAM_COL=['#0D2B5E','#B5651D','#4A6741','#8C2F39','#5B4B6E','#2E7D8C','#C9A84C','#7A7F2E','#A04B7A','#555B66','#3F7CAC','#9B5B3C'];
+var NOFAM='Non renseignée', NOFAM_COL='#9AA0AA';
+var FONT='Inter, Arial, Helvetica, sans-serif', SERIF="Georgia, 'Times New Roman', serif";
+var S={emps:[],overrides:{},seq:0,isExample:false,query:''};
+var LAST=null;
+var $=function(id){return document.getElementById(id)};
+
+/* ---------- utilitaires ---------- */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function norm(s){return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function toks(s){return norm(s).split(' ').filter(Boolean)}
+function nkey(s){return toks(s).sort().join(' ')}
+function lev(a,b){var m=a.length,n=b.length,i,j,p=[],c;if(!m)return n;if(!n)return m;for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){var prev=p[0];p[0]=i;for(j=1;j<=n;j++){var t=p[j];c=a[i-1]===b[j-1]?0:1;p[j]=Math.min(p[j]+1,p[j-1]+1,prev+c);prev=t}}return p[n]}
+function trunc(s,n){s=String(s||'');return s.length>n?s.slice(0,Math.max(1,n-1))+'…':s}
+function pad(n){return(n<10?'0':'')+n}
+function todayIso(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function longFr(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');if(!m)return '';return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}
+function slug(s){return norm(s).replace(/ /g,'-').slice(0,40)}
+function toast(t){var el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display='none'},2600)}
+function msg(id,kind,html){var el=$(id);el.className='msg'+(kind?' '+kind:'');el.innerHTML=html;el.style.display='block'}
+function download(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u)},500)}
+function safeCell(v){var s=String(v==null?'':v);return /^[=+\-@\t\r]/.test(s)?"'"+s:s}
+function toCsv(rows){return new Blob(['﻿'+rows.map(function(r){return r.map(function(c){var s=safeCell(c);return /[";\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')}).join('\r\n')],{type:'text/csv;charset=utf-8'})}
+function tint(hex,a){var n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;function m(c){return Math.round(c*a+255*(1-a))}return 'rgb('+m(r)+','+m(g)+','+m(b)+')'}
+function displayName(e){return (e.prenom?e.prenom+' ':'')+e.nom.toUpperCase()}
+
+/* ---------- données ---------- */
+function cleanMgr(v){v=String(v||'').trim();return /^[\s\-–—_.\/0]*$/.test(v)||/^(aucun|aucune|n\/?a|neant|néant|sans|nc|na)$/i.test(v)?'':v}
+function newEmp(o){S.seq++;o.mgr=cleanMgr(o.mgr);return{id:'e'+S.seq,nom:String(o.nom||'').trim().slice(0,100),prenom:String(o.prenom||'').trim().slice(0,100),mgrLabel:String(o.mgr||'').trim().slice(0,160),poste:String(o.poste||'').trim().slice(0,160),hier:String(o.hier||'').trim().slice(0,80),fam:String(o.fam||'').trim().slice(0,80),mgrId:null,mgrStatus:'none'}}
+function markOrig(list){list.forEach(function(e){e.orig={poste:e.poste,hier:e.hier,mgr:e.mgrLabel}})}
+function changesOf(e){var o=e.orig||{poste:e.poste,hier:e.hier,mgr:e.mgrLabel},c=[];if(o.poste!==e.poste)c.push(['Poste',o.poste,e.poste]);if(o.hier!==e.hier)c.push(['Hiérarchie',o.hier,e.hier]);if(o.mgr!==e.mgrLabel)c.push(['Manager (N+1)',o.mgr||'-',e.mgrLabel||'-']);return c}
+function byId(id){for(var i=0;i<S.emps.length;i++)if(S.emps[i].id===id)return S.emps[i];return null}
+function fullName(e){return (e.prenom+' '+e.nom).trim()}
+
+function resolveAll(){
+  var keys={};
+  S.emps.forEach(function(e){e._k=nkey(fullName(e));(keys[e._k]=keys[e._k]||[]).push(e)});
+  var klist=Object.keys(keys);
+  S.emps.forEach(function(e){
+    e.mgrId=null;e.mgrStatus='none';
+    var lab=e.mgrLabel;if(!lab)return;
+    var ov=S.overrides[lab];
+    if(ov==='__none'){e.mgrStatus='ignored';return}
+    if(ov){var o=byId(ov);if(o&&o!==e){e.mgrId=o.id;e.mgrStatus='manual';return}}
+    var k=nkey(lab),list=keys[k];
+    if(list){var m=list[0];if(m===e&&list.length>1)m=list[1];
+      if(m===e){e.mgrStatus='absent';return}
+      e.mgrId=m.id;e.mgrStatus=list.length>1?'homonyme':'exact';return}
+    var lt=toks(lab),cand=[];
+    if(lt.length){klist.forEach(function(kk){if(kk===e._k)return;var kt=kk.split(' ');if(lt.every(function(t){return kt.indexOf(t)>-1}))cand.push(kk)})}
+    if(cand.length===1&&keys[cand[0]].length===1){e.mgrId=keys[cand[0]][0].id;e.mgrStatus='fuzzy';return}
+    var best=null,bd=99,tie=false;
+    if(k.length>=6)klist.forEach(function(kk){if(kk===e._k)return;var d=lev(k,kk);if(d<bd){bd=d;best=kk;tie=false}else if(d===bd)tie=true});
+    if(best&&bd<=2&&!tie){e.mgrId=keys[best][0].id;e.mgrStatus='fuzzy';return}
+    e.mgrStatus='absent';
+  });
+}
+
+function famColors(){
+  var names=[];
+  S.emps.forEach(function(e){var f=e.fam||NOFAM;if(names.indexOf(f)<0)names.push(f)});
+  names.sort(function(a,b){return a===NOFAM?1:b===NOFAM?-1:a.localeCompare(b,'fr')});
+  var map={},i=0;names.forEach(function(n){map[n]=n===NOFAM?NOFAM_COL:FAM_COL[i++%FAM_COL.length]});
+  return{names:names,map:map};
+}
+
+function buildTree(){
+  var emps=S.emps,kids={},roots=[];
+  emps.forEach(function(e){kids[e.id]=[]});
+  emps.forEach(function(e){if(e.mgrId&&e.mgrId!==e.id&&kids[e.mgrId])kids[e.mgrId].push(e);else roots.push(e)});
+  var idx={};emps.forEach(function(e,i){idx[e.id]=i});
+  var mode=$('oSort').value;
+  var cmp=function(a,b){
+    if(mode==='fichier')return idx[a.id]-idx[b.id];
+    if(mode==='nom')return a.nom.localeCompare(b.nom,'fr')||a.prenom.localeCompare(b.prenom,'fr');
+    return (a.fam||'~').localeCompare(b.fam||'~','fr')||a.nom.localeCompare(b.nom,'fr')||a.prenom.localeCompare(b.prenom,'fr');
+  };
+  var seen={},cycles=[];
+  function walk(n,d){
+    if(seen[n.id])return 0;seen[n.id]=1;n.depth=d;n.desc=0;
+    kids[n.id]=kids[n.id].filter(function(c){return !seen[c.id]}).sort(cmp);
+    kids[n.id].forEach(function(c){n.desc+=1+walk(c,d+1)});
+    return n.desc;
+  }
+  roots.forEach(function(r){walk(r,0)});
+  emps.forEach(function(e){if(!seen[e.id]){cycles.push(e);roots.push(e);walk(e,0)}});
+  roots.sort(function(a,b){return b.desc-a.desc||cmp(a,b)});
+  return{roots:roots,kids:kids,cycles:cycles,cmp:cmp};
+}
+
+/* ---------- mise en page : strates hiérarchiques ---------- */
+var LEVELC=['#0D2B5E','#0D2B5E','#2F6DB5','#1F8A8A','#4A6741','#7FA05A','#B8912F','#D9822B','#B5463C','#7A3E6E','#555B66'];
+var BRC=['#2F6DB5','#C0392B','#1F8A8A','#D9822B','#6A4C93','#4A6741','#B8912F','#A04B7A','#555B66','#7A3E6E'];
+var BR={head:{},col:{}};
+function computeBranches(tree){
+  BR={head:{},col:{},heads:[]};
+  var roots={};tree.roots.forEach(function(r){roots[r.id]=1});
+  S.emps.forEach(function(e){var cur=e,g=0;while(cur&&cur.mgrId&&!roots[cur.mgrId]&&g++<40){cur=byId(cur.mgrId)}BR.head[e.id]=(cur&&!roots[cur.id])?cur.id:null});
+  var heads=[];tree.roots.forEach(function(r){tree.kids[r.id].forEach(function(k){heads.push(k)})});
+  heads.sort(function(a,b){return b.desc-a.desc||a.nom.localeCompare(b.nom,'fr')});
+  heads.forEach(function(h,i){BR.col[h.id]=BRC[i%BRC.length]});BR.heads=heads;
+}
+var MGC=['#2F6DB5','#C0392B','#1F8A8A','#D9822B','#6A4C93','#4A6741','#B8912F','#A04B7A','#3F7CAC','#8D6E63','#00897B','#7CB342','#5C6BC0','#E06666'];
+var MGR={};
+function computeMgrColors(bands){MGR={};var i=0;bands.forEach(function(b){(b.groups||[]).forEach(function(g){if(g.k!=='__none'&&!MGR[g.k]){MGR[g.k]=MGC[i%MGC.length];i++}})})}
+function mgrColor(id){return id&&MGR[id]?MGR[id]:'#0D2B5E'}
+function colorMode(){var el=$('oColor');return el?el.value:'level'}
+function branchColor(e){if(!e)return '#0D2B5E';var h=BR.head[e.id];return h&&BR.col[h]?BR.col[h]:'#0D2B5E'}
+function levelColor(L){return LEVELC[Math.min(L,LEVELC.length-1)]}
+var K={CW:370,CH:58,G:8,PAD:8,BH:32,BG:14,LW:118,PB:12,RG:14},GUT=0,HDR=170;
+function legendBlock(items,label,x,y,maxW){
+  var out='',cx=x,cy=y,lh=46;
+  out+='<text x="'+cx+'" y="'+(cy+22)+'" font-family="'+FONT+'" font-size="26" font-weight="700" fill="#0D2B5E">'+esc(label)+'</text>';
+  cx+=label.length*15.2+24;
+  items.forEach(function(it){
+    var w=34+it.text.length*14.4+34;
+    if(cx+w>x+maxW){cx=x+40;cy+=lh}
+    out+='<rect x="'+cx+'" y="'+(cy+2)+'" width="26" height="26" rx="4" fill="'+it.color+'"/>';
+    out+='<text x="'+(cx+36)+'" y="'+(cy+23)+'" font-family="'+FONT+'" font-size="25" fill="#1B2130">'+esc(it.text)+'</text>';
+    cx+=w;
+  });
+  return{svg:out,h:cy-y+lh};
+}
+function legendHeight(items,label,maxW){
+  var cx=label.length*15.2+24,lines=1;
+  items.forEach(function(it){var w=34+it.text.length*14.4+34;if(cx+w>maxW){cx=40;lines++}cx+=w});
+  return lines*46;
+}
+function parseHier(v){var m=/^\s*N\s*(?:[-–]\s*(\d+))?\s*$/i.exec(String(v||''));return m?(m[1]?+m[1]:0):null}
+function levelOf(e,mode){if(mode==='hier'){var k=parseHier(e.hier);return k==null?(e.depth||0):k}return e.depth||0}
+function bandLabel(L,mode){return L===0?'N':'N-'+L}
+
+function computeBands(tree,mode,cmp){
+  var by={};S.emps.forEach(function(e){var L=levelOf(e,mode);(by[L]=by[L]||[]).push(e)});
+  var Ls=Object.keys(by).map(Number).sort(function(a,b){return a-b});
+  var bands=[];
+  if(Ls.length&&Ls[0]<=1&&by[0]&&by[1]){bands.push({levels:[0,1],tops:by[0],members:by[1]});Ls=Ls.filter(function(l){return l>1})}
+  Ls.forEach(function(L){
+    if(L===0&&!bands.length){bands.push({levels:[0],tops:by[0],members:[]});return}
+    bands.push({levels:[L],tops:[],members:by[L]});
+  });
+  bands.forEach(function(b){b.tops.sort(cmp)});
+  return bands;
+}
+function orderBands(bands,cmp){
+  var pos={},seq=0;
+  bands.forEach(function(b){
+    b.tops.forEach(function(e){pos[e.id]=seq++});
+    var groups={},order=[];
+    b.members.forEach(function(e){var k=e.mgrId&&byId(e.mgrId)?e.mgrId:'__none';if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(e)});
+    order.sort(function(a,c){var pa=pos[a],pc=pos[c];if(pa==null&&pc==null)return 0;if(pa==null)return 1;if(pc==null)return -1;return pa-pc});
+    b.groups=order.map(function(k,oi){var list=groups[k].sort(cmp);list.forEach(function(e){pos[e.id]=seq++});return{k:k,oi:oi,list:list}});
+  });
+}
+function boxW(c){return c*K.CW+(c-1)*K.G+2*K.PAD}
+function boxH(r){return K.BH+r*K.CH+(r-1)*K.G+2*K.PAD}
+/* une strate = un bloc : onglet de niveau à gauche, équipes rangées à droite */
+function layoutBand(b,Wmax){
+  var Wi=Wmax-K.LW-2*K.PB,maxC=Math.max(1,Math.floor((Wi-2*K.PAD+K.G)/(K.CW+K.G)));
+  var lines=[];
+  b.groups.slice().sort(function(a,c){return c.list.length-a.list.length||a.oi-c.oi}).forEach(function(g){
+    var n=g.list.length;
+    for(var li=0;li<lines.length;li++){
+      var ln=lines[li],c=Math.ceil(n/ln.R);
+      if(c<=maxC&&ln.w+K.BG+boxW(c)<=Wi){ln.items.push({g:g,c:c,r:Math.ceil(n/c)});ln.w+=K.BG+boxW(c);return}
+    }
+    var c0=Math.min(n,maxC),r0=Math.ceil(n/c0);c0=Math.ceil(n/r0);
+    lines.push({R:r0,w:boxW(c0),items:[{g:g,c:c0,r:r0}]});
+  });
+  var topsW=b.tops.length?b.tops.length*K.CW+(b.tops.length-1)*K.G:0;
+  var cw=Math.max(topsW,lines.reduce(function(m,l){return Math.max(m,l.w)},0));
+  var cards=[],boxes=[],y=K.PB,x0=K.LW+K.PB,L=b.levels[b.levels.length-1];
+  if(b.tops.length){var tx=x0+(cw-topsW)/2;b.tops.forEach(function(e,i){cards.push({e:e,x:tx+i*(K.CW+K.G),y:y,top:true,L:b.levels[0]})});y+=K.CH+K.BG}
+  lines.forEach(function(ln){
+    ln.items.sort(function(a,c){return a.g.oi-c.g.oi});
+    var x=x0+(cw-ln.w)/2,lh=0;
+    ln.items.forEach(function(it){
+      var w=boxW(it.c),h=boxH(it.r),m=it.g.k==='__none'?null:byId(it.g.k);
+      boxes.push({x:x,y:y,w:w,h:h,mgr:m,L:L});
+      it.g.list.forEach(function(e,i){cards.push({e:e,L:L,x:x+K.PAD+(i%it.c)*(K.CW+K.G),y:y+K.PAD+K.BH+Math.floor(i/it.c)*(K.CH+K.G)})});
+      x+=w+K.BG;lh=Math.max(lh,h);
+    });
+    y+=lh+K.BG;
+  });
+  if(lines.length)y-=K.BG;else if(b.tops.length)y-=K.BG;
+  return{w:K.LW+2*K.PB+cw,h:Math.max(y+K.PB,b.levels.length>1?120:100),cards:cards,boxes:boxes,b:b};
+}
+function layoutSheet(bands,Wc){
+  var rows=[],row=null;
+  bands.forEach(function(b){
+    var blk=layoutBand(b,Wc);
+    if(row&&false){
+      var rem=Wc-row.w-K.RG;
+      if(blk.w<=rem){row.items.push(blk);row.w+=K.RG+blk.w;row.h=Math.max(row.h,blk.h);return}
+      if(rem>K.LW+2*K.PB+K.CW+2*K.PAD){var alt=layoutBand(b,rem);if(alt.w<=rem&&alt.h<=row.h*1.08){row.items.push(alt);row.w+=K.RG+alt.w;row.h=Math.max(row.h,alt.h);return}}
+    }
+    row={items:[blk],w:blk.w,h:blk.h};rows.push(row);
+  });
+  var y=0,cards=[],boxes=[],blocks=[];
+  rows.forEach(function(r){
+    var extra=(Wc-r.w)/r.items.length,x=0;
+    r.items.forEach(function(blk){
+      var w=blk.w+extra,dx=x+extra/2;
+      blocks.push({x:x,y:y,w:w,h:r.h,b:blk.b});
+      blk.cards.forEach(function(c){c.x+=dx;c.y+=y;cards.push(c)});
+      blk.boxes.forEach(function(bx){bx.x+=dx;bx.y+=y;boxes.push(bx)});
+      x+=w+K.RG;
+    });
+    y+=r.h+K.RG;
+  });
+  return{cards:cards,boxes:boxes,blocks:blocks,h:Math.max(0,y-K.RG)};
+}
+function cardMarkup(c,fam,q,mode,plain){
+  var e=c.e;
+  var dim=q&&norm(fullName(e)+' '+e.poste+' '+e.fam+' '+e.hier).indexOf(q)<0;
+  var mg=e.mgrId?byId(e.mgrId):null;
+  var o='<g data-id="'+e.id+'" transform="translate('+c.x+','+c.y+')"'+(dim?' opacity="0.18"':'')+'>';
+  o+='<title>'+esc(fullName(e)+' | '+(e.poste||'poste non renseigné')+' | '+(e.hier||'hiérarchie non renseignée')+' | '+(e.fam||NOFAM)+(mg?' | N+1 : '+fullName(mg):e.mgrLabel?' | N+1 : '+e.mgrLabel+' (non identifié)':' | sommet'))+'</title>';
+  var cm=colorMode(),cc=cm==='manager'?(c.top?'#0D2B5E':mgrColor(e.mgrId)):cm==='branch'?branchColor(e):levelColor(c.L||0);
+  o+='<rect width="'+K.CW+'" height="'+K.CH+'" rx="5" fill="'+tint(cc,0.30)+'" stroke="'+cc+'" stroke-width="'+(c.top?2.4:1.3)+'"/>';
+  o+='<rect x="0" y="0" width="10" height="'+K.CH+'" rx="3" fill="'+cc+'"/>';
+  var hv=(mode!=='hier'&&e.hier)?trunc(e.hier,8):'',pw=hv?hv.length*10.5+16:0;
+  o+='<text x="20" y="26" font-family="'+FONT+'" font-size="24" font-weight="700" fill="#10182B">'+esc(trunc(displayName(e),Math.floor((K.CW-30-pw)/14)))+'</text>';
+  if(hv)o+='<rect x="'+(K.CW-pw-8)+'" y="10" width="'+pw+'" height="21" rx="10.5" fill="#0D2B5E"/><text x="'+(K.CW-pw/2-8)+'" y="25.5" text-anchor="middle" font-family="'+FONT+'" font-size="15" font-weight="700" fill="#fff">'+esc(hv)+'</text>';
+  var ft='',fw=0;
+  o+='<text x="20" y="50" font-family="'+FONT+'" font-size="19" fill="#1F2737">'+esc(trunc(e.poste||'Poste non renseigné',Math.floor((K.CW-30-fw)/10.2)))+'</text>';
+  if(ft)o+='<text x="'+(K.CW-10)+'" y="50" text-anchor="end" font-family="'+FONT+'" font-size="15" font-style="italic" fill="#8A8F99">'+esc(ft)+'</text>';
+  if(e.mgrStatus==='fuzzy'||e.mgrStatus==='absent')o+='<circle cx="'+(K.CW-12)+'" cy="'+(hv?40:14)+'" r="7" fill="#D9822B"/>';
+  if(!plain&&changesOf(e).length)o+='<rect x="'+(K.CW-58)+'" y="-9" width="56" height="18" rx="9" fill="#8C2F39"/><text x="'+(K.CW-30)+'" y="4" text-anchor="middle" font-family="'+FONT+'" font-size="12" font-weight="700" fill="#fff">modifié</text>';
+  return o+'</g>';
+}
+function fitBands(bands,areaW,areaH,cmp){
+  orderBands(bands,cmp);var best=null;
+  for(var sc=1.8;sc>=0.25;sc-=0.01){
+    var L=layoutSheet(bands,areaW/sc,cmp);best={sc:sc,L:L};
+    if(L.h*sc<=areaH)break;
+  }
+  return best;
+}
+function geometry(famItems){
+  var innerW=SW-2*MARGIN,lh=legendHeight(famItems,(colorMode()==='manager'?'Couleurs par équipe :':colorMode()==='branch'?'Couleurs par branche :':'Niveaux :'),innerW);
+  var footH=lh+10+34,top=HDR+34,bottom=SH-MARGIN-footH-10;
+  return{innerW:innerW,footH:footH,top:top,bottom:bottom,areaW:innerW-GUT,areaH:bottom-top};
+}
+var TARGET_SC=8/(24*0.2835);
+function buildDoc(opts){
+  opts=opts||{};
+  var mode=$('oMode').value,pageMode=$('oPages').value;
+  var tree=buildTree(),fam=famColors(),cmp=tree.cmp;
+  var bands=computeBands(tree,mode,cmp),groups=[];computeBranches(tree);orderBands(bands,cmp);computeMgrColors(bands);
+  var famItems=colorMode()==='manager'?[{color:'#0D2B5E',text:'Direction générale'},{color:MGC[0],text:'chaque équipe a sa couleur, rappelée dans l\'en-tête « Équipe de… »'}]:colorMode()==='branch'?[{color:'#0D2B5E',text:'Direction générale ('+tree.roots.length+')'}].concat(BR.heads.map(function(h){return{color:BR.col[h.id],text:'Branche '+displayName(h)+' ('+(h.desc+1)+')'}})):bands.map(function(b){var n=b.tops.length+b.members.length;return{color:levelColor(b.levels[b.levels.length-1]),text:(b.levels.length>1?'N et N-1':bandLabel(b.levels[0],mode))+' ('+n+')'}});
+  var G=geometry(famItems);
+  if(!S.emps.length)groups=[[]];
+  else if(pageMode==='one')groups=[bands];
+  else{
+    var cur=[];
+    bands.forEach(function(b){
+      if(!cur.length){cur=[b];return}
+      var f=fitBands(cur.concat([b]),G.areaW,G.areaH,cmp);
+      if(f.sc>=TARGET_SC)cur.push(b);else{groups.push(cur);cur=[b]}
+    });
+    if(cur.length)groups.push(cur);
+  }
+  var pages=groups.map(function(gb,pi){return buildPage(gb,{tree:tree,fam:fam,famItems:famItems,G:G,cmp:cmp,mode:mode,q:opts.plain?'':norm(S.query),plain:!!opts.plain,page:pi+1,pages:groups.length})});
+  var minSc=pages.reduce(function(m,p){return Math.min(m,p.sc)},9);
+  return{pages:pages,tree:tree,fam:fam,bands:bands,mode:mode,pt:{name:24*minSc*0.2835,poste:19*minSc*0.2835}};
+}
+function buildPage(bands,c){
+  var client=$('fClient').value.trim(),dateIso=$('fDate').value||todayIso(),title=$('fTitre').value.trim()||'Organigramme';
+  var G=c.G,tree=c.tree,best=bands.length?fitBands(bands,G.areaW,G.areaH,c.cmp):null,sc=best?best.sc:1,g='';
+  var maxD=0;S.emps.forEach(function(e){if(e.depth>maxD)maxD=e.depth});
+  if(best){
+    var L=best.L,bg='',inner='',x0=MARGIN;
+    L.blocks.forEach(function(bk){
+      var br=colorMode()!=='level',bc=br?'#3A4256':levelColor(bk.b.levels[bk.b.levels.length-1]),cnt=bk.b.tops.length+bk.b.members.length;
+      inner+='<rect x="'+bk.x+'" y="'+bk.y+'" width="'+bk.w+'" height="'+bk.h+'" rx="10" fill="'+(br?'#F1F1EC':tint(bc,0.10))+'"/>';
+      inner+='<path d="M'+(bk.x+K.LW)+' '+bk.y+'H'+(bk.x+10)+'Q'+bk.x+' '+bk.y+' '+bk.x+' '+(bk.y+10)+'V'+(bk.y+bk.h-10)+'Q'+bk.x+' '+(bk.y+bk.h)+' '+(bk.x+10)+' '+(bk.y+bk.h)+'H'+(bk.x+K.LW)+'Z" fill="'+bc+'"/>';
+      var lab=bk.b.levels.length>1?'N':bandLabel(bk.b.levels[0],c.mode);
+      inner+='<text x="'+(bk.x+K.LW/2)+'" y="'+(bk.y+56)+'" text-anchor="middle" font-family="'+FONT+'" font-size="'+(lab.length>3?38:46)+'" font-weight="800" fill="#FFFFFF">'+esc(lab)+'</text>';
+      if(bk.b.levels.length>1)inner+='<text x="'+(bk.x+K.LW/2)+'" y="'+(bk.y+84)+'" text-anchor="middle" font-family="'+FONT+'" font-size="19" font-weight="700" fill="#FFFFFF">et N-1</text>';
+      inner+='<text x="'+(bk.x+K.LW/2)+'" y="'+(bk.y+(bk.b.levels.length>1?110:88))+'" text-anchor="middle" font-family="'+FONT+'" font-size="18" fill="#FFFFFF" opacity="0.9">'+cnt+' pers.</text>';
+    });
+    L.boxes.forEach(function(b){
+      var xc=!b.mgr?'#D9822B':colorMode()==='manager'?mgrColor(b.mgr.id):colorMode()==='branch'?branchColor(b.mgr):levelColor(b.L||0);
+      inner+='<rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="8" fill="#FFFFFF" stroke="'+xc+'" stroke-width="1.6"/>';
+      inner+='<path d="M'+b.x+' '+(b.y+K.BH+2)+'V'+(b.y+8)+'Q'+b.x+' '+b.y+' '+(b.x+8)+' '+b.y+'H'+(b.x+b.w-8)+'Q'+(b.x+b.w)+' '+b.y+' '+(b.x+b.w)+' '+(b.y+8)+'V'+(b.y+K.BH+2)+'Z" fill="'+xc+'"/>';
+      var t=b.mgr?'Équipe de '+displayName(b.mgr)+(c.mode==='hier'&&b.mgr.hier?' ('+b.mgr.hier+')':'')+(b.mgr.poste?' · '+b.mgr.poste:''):'Rattachement non identifié';
+      inner+='<text x="'+(b.x+K.PAD)+'" y="'+(b.y+21)+'" font-family="'+FONT+'" font-size="19" font-weight="700" fill="#FFFFFF">'+esc(trunc(t,Math.floor((b.w-2*K.PAD)/10.3)))+'</text>';
+    });
+    L.cards.forEach(function(cd){inner+=cardMarkup(cd,c.fam,c.q,c.mode,c.plain)});
+    g=bg+'<g transform="translate('+x0+','+G.top+') scale('+sc+')">'+inner+'</g>';
+  }
+  var hdr='',mgrCount=S.emps.filter(function(e){return tree.kids[e.id]&&tree.kids[e.id].length}).length;
+  hdr+='<rect x="0" y="0" width="'+SW+'" height="'+HDR+'" fill="#0D2B5E"/><rect x="0" y="'+HDR+'" width="'+SW+'" height="8" fill="#C9A84C"/>';
+  hdr+='<text x="'+MARGIN+'" y="56" font-family="'+FONT+'" font-size="26" font-weight="700" letter-spacing="6" fill="#C9A84C">'+esc(title.toUpperCase())+'</text>';
+  hdr+='<text x="'+MARGIN+'" y="132" font-family="'+SERIF+'" font-size="78" fill="#FFFFFF">'+esc(trunc(client||'SPE',50))+'</text>';
+  hdr+='<text x="'+(SW-MARGIN)+'" y="62" text-anchor="end" font-family="'+FONT+'" font-size="34" font-weight="600" fill="#FFFFFF">'+esc(longFr(dateIso))+'</text>';
+  hdr+='<text x="'+(SW-MARGIN)+'" y="104" text-anchor="end" font-family="'+FONT+'" font-size="26" fill="#CCD5E6">'+S.emps.length+' personne'+(S.emps.length>1?'s':'')+' · '+mgrCount+' manager'+(mgrCount>1?'s':'')+'</text>';
+  hdr+='<text x="'+(SW-MARGIN)+'" y="140" text-anchor="end" font-family="'+FONT+'" font-size="22" fill="#C9A84C">Mis à jour le '+esc(longFr(dateIso))+' · source : répertoire des salariés</text>';
+  var fy=SH-MARGIN-G.footH+6,foot='';
+  foot+='<line x1="'+MARGIN+'" y1="'+(fy-12)+'" x2="'+(SW-MARGIN)+'" y2="'+(fy-12)+'" stroke="#DAD8CE" stroke-width="2"/>';
+  foot+=legendBlock(c.famItems,(colorMode()==='manager'?'Couleurs par équipe :':colorMode()==='branch'?'Couleurs par branche :':'Niveaux :'),MARGIN,fy,G.innerW).svg;
+  foot+='<text x="'+MARGIN+'" y="'+(SH-MARGIN+10)+'" font-family="'+FONT+'" font-size="23" fill="#667085">'+esc((client?client+' · ':'')+title+' · '+longFr(dateIso)+(c.mode==='hier'?' · Strates : colonne Hiérarchie du fichier source':' · Pastille : colonne Hiérarchie du fichier')+' · Point orange : lien manager à confirmer')+'</text>';
+  if(c.pages>1)foot+='<text x="'+(SW-MARGIN)+'" y="'+(SH-MARGIN+10)+'" text-anchor="end" font-family="'+FONT+'" font-size="26" font-weight="700" fill="#0D2B5E">Page '+c.page+' / '+c.pages+'</text>';
+  return{inner:'<rect width="'+SW+'" height="'+SH+'" fill="#ffffff"/>'+hdr+g+foot,sc:sc};
+}
+function buildSheet(opts){var d=buildDoc(opts);d.inner=d.pages[0].inner;return d}
+function sheetString(o){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+SW+'" height="'+SH+'" viewBox="0 0 '+SW+' '+SH+'">'+o.inner+'</svg>'}
+
+/* ---------- rendu ---------- */
+function render(){
+  resolveAll();
+  var o=buildDoc();
+  LAST=o;
+  var z=+$('oZoom').value,fr=$('frame'),st=fr.scrollTop,sl=fr.scrollLeft;
+  $('frame').innerHTML=o.pages.map(function(p){return '<svg class="sheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+SW+' '+SH+'" style="width:'+(z*100)+'%;height:auto;margin-bottom:14px">'+p.inner+'</svg>'}).join('');
+  $('exBadge').style.display=S.isExample?'inline-block':'none';
+  if(!S.emps.length){$('metric').textContent='Aucune donnée : importez le fichier source ou chargez l\'exemple.'}
+  else{
+    var warn=o.pt.name<6;
+    $('metric').innerHTML='<b>'+o.pages.length+' page'+(o.pages.length>1?'s':'')+' A3</b> · '+o.bands.length+' strate'+(o.bands.length>1?'s':'')+' · taille du texte à l\'impression : nom <b>'+o.pt.name.toFixed(1).replace('.',',')+' pt</b>, poste '+o.pt.poste.toFixed(1).replace('.',',')+' pt'+(o.pages.length>1?' (page la plus dense)':'')+'.'+(warn?' <span style="color:#8C2F39">Texte petit pour une lecture confortable : choisissez « Plusieurs pages A3 ».</span>':'');
+  }
+  fr.scrollTop=st;fr.scrollLeft=sl;
+  renderDiag(o.tree);renderRec();renderChanges();
+}
+function names(list,max){max=max||5;return list.slice(0,max).map(function(e){return esc(fullName(e))}).join(', ')+(list.length>max?' et '+(list.length-max)+' autre(s)':'')}
+function renderDiag(tree){
+  var emps=S.emps,n=emps.length;
+  if(!n){$('kpis').innerHTML='';$('flags').innerHTML='<div class="flag info"><b>En attente de données</b>Importez le fichier source ou chargez l\'exemple.</div>';return}
+  var mgrs=emps.filter(function(e){return tree.kids[e.id].length>0});
+  var maxD=0;emps.forEach(function(e){if(e.depth>maxD)maxD=e.depth});
+  var avg=mgrs.length?(mgrs.reduce(function(a,e){return a+tree.kids[e.id].length},0)/mgrs.length):0;
+  var fams=famColors().names.filter(function(x){return x!==NOFAM}).length;
+  $('kpis').innerHTML=[[n,'personnes'],[mgrs.length,'managers'],[maxD+1,'niveaux hiérarchiques'],[fams,'familles de métiers'],[avg?avg.toFixed(1).replace('.',','):'0','équipe moyenne']].map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('');
+  var f=[];
+  var absent=emps.filter(function(e){return e.mgrStatus==='absent'}),fuzzy=emps.filter(function(e){return e.mgrStatus==='fuzzy'}),homo=emps.filter(function(e){return e.mgrStatus==='homonyme'});
+  if(absent.length)f.push(['','Manager introuvable pour '+absent.length+' personne'+(absent.length>1?'s':''),names(absent)+'. Elles apparaissent comme sommets séparés tant que le lien n\'est pas corrigé.','Voir « Liens managers à confirmer » ci-dessous.']);
+  if(fuzzy.length)f.push(['','Rapprochement approximatif pour '+fuzzy.length+' personne'+(fuzzy.length>1?'s':''),'Un nom de manager proche mais non identique a été retenu automatiquement ('+names(fuzzy)+').','À confirmer dans « Liens managers à confirmer ».']);
+  if(homo.length)f.push(['','Homonymes parmi les managers','Plusieurs salariés portent le même nom : le premier a été retenu pour '+names(homo)+'.','Rendez les noms uniques dans le fichier source (par exemple en ajoutant une initiale).']);
+  var realRoots=tree.roots.filter(function(r){return tree.cycles.indexOf(r)<0});
+  if(realRoots.length>1)f.push(['info','Plusieurs sommets : '+realRoots.length,names(realRoots,6)+'.','Normal pour une direction collégiale, sinon signe de liens manquants.']);
+  if(tree.cycles.length)f.push(['','Boucle hiérarchique détectée',names(tree.cycles)+' forment une chaîne circulaire.','Corrigez le manager d\'une de ces personnes dans le fichier.']);
+  var wide=mgrs.filter(function(e){return tree.kids[e.id].length>10});
+  if(wide.length)f.push(['info','Équipes de plus de 10 personnes',wide.map(function(e){return esc(fullName(e))+' ('+tree.kids[e.id].length+')'}).join(', ')+'.','']);
+  var noh=emps.filter(function(e){return !e.hier}).length,nof=emps.filter(function(e){return !e.fam}).length,nop=emps.filter(function(e){return !e.poste}).length;
+  if(noh||nof||nop)f.push(['info','Informations manquantes',[nop?nop+' poste(s)':'',noh?noh+' hiérarchie(s)':'',nof?nof+' famille(s) de métiers':''].filter(Boolean).join(', ')+' non renseigné(s).','Les cartes concernées affichent « non renseigné » ou une couleur grise.']);
+  var parsed=emps.filter(function(e){return parseHier(e.hier)!=null});
+  if(parsed.length>emps.length/2){
+    var inv=parsed.filter(function(e){var m=e.mgrId?byId(e.mgrId):null;return m&&parseHier(m.hier)!=null&&parseHier(m.hier)>=parseHier(e.hier)});
+    if(inv.length)f.push(['','Manager pas plus haut que son collaborateur dans la colonne Hiérarchie : '+inv.length+' cas',inv.slice(0,6).map(function(e){var m=byId(e.mgrId);return esc(fullName(e))+' ('+esc(e.hier)+') rattaché à '+esc(fullName(m))+' ('+esc(m.hier)+')'}).join(', ')+(inv.length>6?' et '+(inv.length-6)+' autre(s)':'')+'.','À vérifier dans le répertoire : erreur de saisie ou positionnement à corriger.']);
+    var gaps=parsed.filter(function(e){return parseHier(e.hier)!==e.depth}).length;
+    if(gaps)f.push(['info','La colonne Hiérarchie est une échelle de positionnement','Pour '+gaps+' personne'+(gaps>1?'s':'')+', le niveau indiqué ne correspond pas au nombre de managers au-dessus d\'elle. La planche suit la colonne Hiérarchie ; le sélecteur « Strates selon » permet de basculer sur les rattachements.','']);
+  }
+  var dn={};emps.forEach(function(e){dn[e._k]=(dn[e._k]||0)+1});
+  var dups=Object.keys(dn).filter(function(k){return dn[k]>1});
+  if(dups.length)f.push(['info','Noms en doublon',dups.length+' nom(s) apparaissent plusieurs fois.','Vérifiez qu\'il ne s\'agit pas d\'une double saisie.']);
+  if(!f.length)f.push(['ok','Aucune anomalie détectée sur les liens déclarés','Tous les managers ont été identifiés et la structure forme un arbre cohérent.','']);
+  $('flags').innerHTML=f.map(function(x){return '<div class="flag '+x[0]+'"><b>'+x[1]+'</b>'+x[2]+(x[3]?'<br><small>'+x[3]+'</small>':'')+'</div>'}).join('');
+}
+function renderRec(){
+  var groups={};
+  S.emps.forEach(function(e){if(e.mgrLabel&&(e.mgrStatus==='fuzzy'||e.mgrStatus==='absent'||e.mgrStatus==='homonyme'||S.overrides[e.mgrLabel])){
+    var g=groups[e.mgrLabel]=groups[e.mgrLabel]||{n:0,st:e.mgrStatus};g.n++;g.st=e.mgrStatus}});
+  var labs=Object.keys(groups),wrap=$('recWrap');
+  if(!labs.length){wrap.style.display='none';return}
+  wrap.style.display='block';
+  var todo=labs.filter(function(l){return groups[l].st==='fuzzy'||groups[l].st==='absent'||groups[l].st==='homonyme'}).length;
+  $('recSum').textContent='Liens managers à confirmer ('+todo+' en attente sur '+labs.length+')';
+  if(todo)wrap.open=true;
+  var opts='<option value="">Choisir…</option><option value="__none">Aucun manager (sommet)</option>'+S.emps.slice().sort(function(a,b){return fullName(a).localeCompare(fullName(b),'fr')}).map(function(e){return '<option value="'+e.id+'">'+esc(fullName(e))+(e.poste?' ('+esc(trunc(e.poste,28))+')':'')+'</option>'}).join('');
+  $('recList').innerHTML=labs.map(function(l,i){
+    var g=groups[l],cur=S.overrides[l]||'';
+    var st=g.st==='manual'?'confirmé':g.st==='ignored'?'ignoré':g.st==='fuzzy'?'approché':g.st==='homonyme'?'homonyme':'introuvable';
+    var cls=g.st==='ignored'?'manual':(g.st==='homonyme'?'fuzzy':g.st);
+    return '<div class="recrow"><div><b>'+esc(l)+'</b><br><small class="sub">'+g.n+' personne'+(g.n>1?'s':'')+' rattachée'+(g.n>1?'s':'')+'</small></div><span class="st '+cls+'">'+st+'</span><select data-label="'+esc(l)+'">'+opts.replace('value="'+cur+'"','value="'+cur+'" selected')+'</select></div>';
+  }).join('');
+}
+$('recList').addEventListener('change',function(e){
+  var t=e.target,lab=t.getAttribute&&t.getAttribute('data-label');if(!lab)return;
+  if(t.value)S.overrides[lab]=t.value;else delete S.overrides[lab];
+  render();
+});
+['fClient','fDate','fTitre','oMode','oColor','oPages','oSort','oZoom'].forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render)});
+$('q').addEventListener('input',function(){S.query=this.value;render()});
+
+/* ---------- exemple fictif ---------- */
+function loadExample(){
+  var P=[
+    ['Armand','Claire','', 'Directrice générale','N','Direction'],
+    ['Bertin','Marc','Armand Claire','Directeur administratif et financier','N-1','Finance'],
+    ['Collin','Julie','Bertin Marc','Responsable comptabilité','N-4','Finance'],
+    ['Dumas','Karim','Collin Julie','Comptable','N-8','Finance'],
+    ['Esnault','Léa','Collin Julie','Comptable fournisseurs','N-8','Finance'],
+    ['Faure','Sonia','Armand Claire','Responsable RH','N-4','Ressources humaines'],
+    ['Gillet','Anna','Faure Sonia','Assistante RH','N-8','Ressources humaines'],
+    ['Hamon','Paul','Armand Claire','Directeur commercial','N-1','Commercial'],
+    ['Imbert','Inès','Hamon Paul','Responsable agence Nord','N-4','Commercial'],
+    ['Jacob','Thomas','Imbert Inès','Vendeur comptoir','N-8','Commercial'],
+    ['Klein','Nina','Imbert Inès','Vendeuse comptoir','N-8','Commercial'],
+    ['Lemoine','Hugo','Imbert Inès','Commercial itinérant','N-5','Commercial'],
+    ['Morel','Clara','Hamon Paul','Responsable agence Sud','N-4','Commercial'],
+    ['Noel','Omar','Morel Clara','Vendeur comptoir','N-8','Commercial'],
+    ['Olivier','Eva','Morel Clara','Vendeuse comptoir','N-8','Commercial'],
+    ['Perrin','Yann','Mrel Clara','Commercial itinérant','N-5','Commercial'],
+    ['Quentin','Luc','Armand Claire','Directeur logistique','N-1','Logistique'],
+    ['Renard','Nadia','Quentin Luc','Responsable entrepôt','N-4','Logistique'],
+    ['Simon','Julien','Renard Nadia','Cariste','N-8','Logistique'],
+    ['Tessier','Maëlle','Renard Nadia','Préparatrice de commandes','N-8','Logistique'],
+    ['Vidal','Samir','Nadia Renard','Préparateur de commandes','N-8','Logistique'],
+    ['Weber','Anne','Jean Parti','Responsable qualité','N-4','Support'],
+    ['Zimmer','Robin','Quentin Luc','Chauffeur livreur','N-8','Logistique']
+  ];
+  S.seq=0;S.emps=P.map(function(r){return newEmp({nom:r[0],prenom:r[1],mgr:r[2],poste:r[3],hier:r[4],fam:r[5]})});
+  markOrig(S.emps);S.overrides={};S.isExample=true;
+  
+  render();
+  msg('msgData','warn','Exemple fictif chargé : 23 personnes. Trois liens sont volontairement dégradés pour montrer le rapprochement : une faute de frappe (« Mrel Clara »), un nom et prénom inversés (« Nadia Renard ») et un manager absent du fichier (« Jean Parti »). Le premier import remplace l\'exemple.');
+  try{$('diag').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+}
+$('btnExample').onclick=loadExample;
+
+/* ---------- lecture de fichiers ---------- */
+function parseCsv(text){
+  text=text.replace(/^﻿/,'');
+  var first=text.split(/\r?\n/)[0]||'',inQ=false,c={';':0,',':0,'\t':0};
+  for(var k=0;k<first.length;k++){var ch=first[k];if(ch==='"')inQ=!inQ;else if(!inQ&&c[ch]!==undefined)c[ch]++}
+  var delim=';',best=c[';'];if(c[',']>best){delim=',';best=c[',']}if(c['\t']>best)delim='\t';
+  var rows=[],row=[],cell='',q=false;
+  for(var i=0;i<text.length;i++){
+    var t=text[i];
+    if(q){if(t==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=t}
+    else if(t==='"')q=true;
+    else if(t===delim){row.push(cell);cell=''}
+    else if(t==='\n'||t==='\r'){if(t==='\r'&&text[i+1]==='\n')i++;row.push(cell);cell='';rows.push(row);row=[]}
+    else cell+=t;
+  }
+  if(cell!==''||row.length){row.push(cell);rows.push(row)}
+  return rows.filter(function(r){return r.some(function(x){return String(x).trim()!==''})});
+}
+function decodeText(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('windows-1252').decode(buf)}}
+function detectColumns(head){
+  var map={};
+  head.forEach(function(h,i){
+    var n=norm(h),f=null;
+    if(/manager|\bn ?\+? ?1\b|^n ?1$|superieur|responsable|rattach|encadrant|chef|n\+1/.test(n)||/n\s*[+＋]\s*1/i.test(String(h)))f='mgr';
+    else if(/hierarch|positionnement|niveau/.test(n))f='hier';
+    else if(/famille|metier|filiere|service|equipe|departement/.test(n)&&!/poste/.test(n))f='fam';
+    else if(/poste|fonction|intitule|emploi/.test(n))f='poste';
+    else if(n==='prenom'||/^prenom\b/.test(n))f='prenom';
+    else if(n==='nom'||/^nom\b/.test(n)||/salarie|collaborateur/.test(n))f='nom';
+    if(f&&map[f]===undefined)map[f]=i;
+  });
+  return map;
+}
+var FIELD_LABEL={nom:'Nom',prenom:'Prénom',mgr:'Manager (N+1)',poste:'Poste',hier:'Hiérarchie',fam:'Famille de métiers'};
+function pickHeader(rows){
+  var best=null;
+  for(var i=0;i<Math.min(rows.length,25);i++){
+    var m=detectColumns(rows[i].map(String)),sc=Object.keys(m).length+(m.nom!==undefined?2:0)+(m.mgr!==undefined?2:0);
+    if(!best||sc>best.sc)best={idx:i,map:m,sc:sc};
+  }
+  return best||{idx:0,map:{},sc:0};
+}
+function extract(rows,forced){
+  var issues=[],out=[];
+  if(!rows.length)return{fatal:'Le fichier est vide.'};
+  var h=forced||pickHeader(rows),map=h.map;
+  if(map.nom===undefined&&map.prenom===undefined||map.mgr===undefined){
+    return{fatal:'Colonne(s) introuvable(s) : '+[map.nom===undefined?'Nom':'',map.mgr===undefined?'Manager (N+1)':''].filter(Boolean).join(', ')+'.',needMap:true,headers:(rows[h.idx]||[]).map(String),idx:h.idx,map:map};
+  }
+  var missing=[];['prenom','poste','hier','fam'].forEach(function(f){if(map[f]===undefined)missing.push(FIELD_LABEL[f])});
+  if(missing.length)issues.push('Colonne(s) non trouvée(s) : '+missing.join(', ')+'. L\'organigramme est produit sans.');
+  if(h.idx>0)issues.push('En-têtes lus à la ligne '+(h.idx+1)+' du fichier.');
+  for(var r=h.idx+1;r<rows.length;r++){
+    var row=rows[r];
+    var get=function(f){return map[f]===undefined?'':String(row[map[f]]==null?'':row[map[f]]).trim()};
+    var nom=get('nom'),prenom=get('prenom');
+    if(!nom&&!prenom){if(row.some(function(x){return String(x).trim()!==''}))issues.push('Ligne '+(r+1)+' ignorée : nom manquant.');continue}
+    out.push({nom:nom||prenom,prenom:nom?prenom:'',mgr:get('mgr'),poste:get('poste'),hier:get('hier'),fam:get('fam')});
+  }
+  return{rows:out,issues:issues};
+}
+function showMapping(res,rows){
+  var opts='<option value="">Aucune</option>'+res.headers.map(function(h,i){return '<option value="'+i+'">'+esc(h||('Colonne '+(i+1)))+'</option>'}).join('');
+  var fields=['nom','prenom','mgr','poste','hier','fam'];
+  var html='<b>'+esc(res.fatal)+'</b> Colonnes lues à la ligne '+(res.idx+1)+' : '+esc(res.headers.filter(Boolean).join(' | ')||'aucune')+'.<br>Indiquez à quelle colonne correspond chaque information :<div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'
+   +fields.map(function(f){var cur=res.map[f];return '<div><label>'+FIELD_LABEL[f]+(f==='nom'||f==='mgr'?' (obligatoire)':'')+'</label><select data-map="'+f+'">'+opts.replace('value="'+(cur===undefined?'':cur)+'"','value="'+(cur===undefined?'':cur)+'" selected')+'</select></div>'}).join('')
+   +'</div><div class="row" style="margin-top:10px"><button class="btn pri sm" type="button" id="btnMap">Valider ce choix</button></div>';
+  msg('msgData','err',html);
+  $('btnMap').onclick=function(){
+    var m={};Array.prototype.forEach.call(document.querySelectorAll('[data-map]'),function(sel){if(sel.value!=='')m[sel.getAttribute('data-map')]=+sel.value});
+    var r2=extract(rows,{idx:res.idx,map:m});
+    if(r2.fatal){showMapping(r2,rows);return}
+    finishImport(r2);
+  };
+}
+function finishImport(res){
+  if(!res.rows.length){msg('msgData','err','Aucune personne exploitable dans ce fichier.');return}
+  if(res.rows.length>1500){msg('msgData','err','Plus de 1 500 lignes : découpez le fichier.');return}
+  if(S.emps.length&&!S.isExample&&!confirm('Remplacer l\'organigramme actuel par le contenu du fichier ?'))return;
+  S.seq=0;S.emps=res.rows.map(newEmp);markOrig(S.emps);S.overrides={};S.isExample=false;
+  render();
+  var pend=S.emps.filter(function(e){return e.mgrStatus==='fuzzy'||e.mgrStatus==='absent'}).length;
+  var html=S.emps.length+' personne'+(S.emps.length>1?'s':'')+' importée'+(S.emps.length>1?'s':'')+(pend?', dont '+pend+' avec un lien manager à confirmer (voir section 3).':'.');
+  if(res.issues.length)html+='<ul>'+res.issues.slice(0,10).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+  msg('msgData',pend||res.issues.length?'warn':'',html);
+  try{$('diag').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+}
+function readFile(file){
+  if(!file)return;
+  if(file.size>5*1024*1024){msg('msgData','err','Fichier trop volumineux (5 Mo maximum).');return}
+  var ext=(file.name.split('.').pop()||'').toLowerCase(),rd=new FileReader();
+  rd.onerror=function(){msg('msgData','err','Lecture du fichier impossible.')};
+  rd.onload=function(){
+    var rows;
+    try{
+      if(ext==='xlsx'||ext==='xls'){
+        if(!window.XLSX){msg('msgData','warn','Le module Excel n\'a pas pu se charger. Enregistrez le fichier au format CSV puis réimportez-le.');return}
+        var wb=XLSX.read(new Uint8Array(rd.result),{type:'array'}),bestRows=null,bestSc=-1;
+        wb.SheetNames.forEach(function(n){
+          if(norm(n)==='aide')return;
+          var rr=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''}).filter(function(x){return x.some(function(c){return String(c).trim()!==''})});
+          if(!rr.length)return;
+          var sc=pickHeader(rr).sc;if(sc>bestSc){bestSc=sc;bestRows=rr}
+        });
+        rows=bestRows||[];
+      }else if(ext==='csv'||ext==='txt'||ext==='tsv'){rows=parseCsv(decodeText(new Uint8Array(rd.result)))}
+      else{msg('msgData','err','Format non pris en charge (.'+esc(ext)+'). Utilisez .csv, .xlsx ou .xls.');return}
+    }catch(e){console.error(e);msg('msgData','err','Ce fichier n\'a pas pu être lu. Repartez du modèle fourni.');return}
+    var res=extract(rows);
+    if(res.needMap){showMapping(res,rows);return}
+    if(res.fatal){msg('msgData','err',esc(res.fatal));return}
+    finishImport(res);
+  };
+  rd.readAsArrayBuffer(file);
+}
+$('btnImport').onclick=function(){$('fileData').click()};
+$('fileData').onchange=function(){readFile(this.files[0]);this.value=''};
+
+/* ---------- modèles ---------- */
+function tplRows(){return[['Répertoire des salariés'],['Nom','Prénom','Manager (N+1)','Poste','Hiérarchie','Famille de métiers'],['EXEMPLE','Alex','-','Directeur Général','N','Direction'],['EXEMPLE','Camille','Alex EXEMPLE','Directeur Administratif et Financier','N-1','Direction'],['EXEMPLE','Julien','Camille EXEMPLE','Comptable','N-8','Finance']]}
+$('btnTplC').onclick=function(){download(toCsv(tplRows()),'modele-organigramme.csv')};
+$('btnTplX').onclick=function(){
+  if(!window.XLSX){msg('msgData','warn','Le module Excel n\'a pas pu se charger. Utilisez le modèle CSV, qui s\'ouvre aussi dans Excel.');return}
+  var wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(tplRows());ws['!cols']=[{wch:18},{wch:16},{wch:24},{wch:32},{wch:20},{wch:24}];
+  XLSX.utils.book_append_sheet(wb,ws,'Effectifs');
+  var h=[['Colonne','Contenu'],['Nom','Nom de famille.'],['Prénom','Prénom.'],['Manager (N+1)','Nom et prénom du responsable direct, tels qu\'ils apparaissent dans les colonnes Nom et Prénom. L\'ordre peut être inversé. Vide pour le sommet.'],['Poste','Intitulé du poste.'],['Hiérarchie','Positionnement hiérarchique, repris tel quel sur la carte.'],['Famille de métiers','Sert à la couleur des cartes et à la légende.'],['',''],['Les trois lignes d\'exemple sont fictives : remplacez-les par les salariés.','']];
+  var wh=XLSX.utils.aoa_to_sheet(h);wh['!cols']=[{wch:22},{wch:100}];XLSX.utils.book_append_sheet(wb,wh,'Aide');
+  download(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'modele-organigramme.xlsx');
+};
+
+/* ---------- sauvegarde .json ---------- */
+function buildSave(){
+  return{format:'organigramme-a3',version:1,exportedAt:new Date().toISOString(),
+    document:{client:$('fClient').value,date:$('fDate').value,titre:$('fTitre').value},
+    employees:S.emps.map(function(e){return{nom:e.nom,prenom:e.prenom,manager:e.mgrLabel,poste:e.poste,hierarchie:e.hier,famille:e.fam,origine:e.orig||null}}),
+    overrides:Object.keys(S.overrides).map(function(l){var o=S.overrides[l],i=S.emps.findIndex(function(e){return e.id===o});return{label:l,to:o==='__none'?'__none':i}}).filter(function(x){return x.to==='__none'||x.to>=0})};
+}
+function validateSave(c){
+  if(!c||typeof c!=='object'||c.format!=='organigramme-a3')return{err:'Ce fichier n\'est pas une sauvegarde de cet outil.'};
+  if(typeof c.version!=='number'||c.version>1)return{err:'Version de sauvegarde non reconnue.'};
+  if(!Array.isArray(c.employees)||!c.employees.length)return{err:'La sauvegarde ne contient aucune personne.'};
+  if(c.employees.length>1500)return{err:'Plus de 1 500 personnes : sauvegarde refusée.'};
+  var list=c.employees.filter(function(x){return x&&typeof x==='object'&&typeof x.nom==='string'&&x.nom.trim()}).map(function(x){var o=x.origine&&typeof x.origine==='object'?x.origine:null;return{nom:x.nom,prenom:String(x.prenom||''),mgr:String(x.manager||''),poste:String(x.poste||''),hier:String(x.hierarchie||''),fam:String(x.famille||''),orig:o?{poste:String(o.poste||''),hier:String(o.hier||''),mgr:String(o.mgr||'')}:null}});
+  if(!list.length)return{err:'Aucune personne exploitable dans la sauvegarde.'};
+  var d=c.document&&typeof c.document==='object'?c.document:{};
+  return{list:list,overrides:Array.isArray(c.overrides)?c.overrides:[],doc:{client:String(d.client||'').slice(0,120),date:/^\d{4}-\d{2}-\d{2}$/.test(d.date||'')?d.date:'',titre:String(d.titre||'').slice(0,80)}};
+}
+function applySave(v){
+  S.seq=0;S.emps=v.list.map(function(x){var e=newEmp(x);e.orig=x.orig||{poste:e.poste,hier:e.hier,mgr:e.mgrLabel};return e});S.overrides={};
+  v.overrides.forEach(function(o){if(o&&typeof o.label==='string'){if(o.to==='__none')S.overrides[o.label]='__none';else if(typeof o.to==='number'&&S.emps[o.to])S.overrides[o.label]=S.emps[o.to].id}});
+  $('fClient').value=v.doc.client;if(v.doc.date)$('fDate').value=v.doc.date;if(v.doc.titre)$('fTitre').value=v.doc.titre;
+  S.isExample=false;render();
+}
+$('btnOpen').onclick=function(){$('fileJson').click()};
+$('fileJson').onchange=function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  if(f.size>8*1024*1024){msg('msgData','err','Fichier trop volumineux.');return}
+  var rd=new FileReader();
+  rd.onload=function(){
+    var c;try{c=JSON.parse(String(rd.result).replace(/^﻿/,''))}catch(e){msg('msgData','err','Ce fichier n\'est pas un JSON valide.');return}
+    var v=validateSave(c);if(v.err){msg('msgData','err',esc(v.err));return}
+    if(S.emps.length&&!S.isExample&&!confirm('Remplacer l\'organigramme actuel par cette sauvegarde ?'))return;
+    applySave(v);msg('msgData','',S.emps.length+' personnes rechargées depuis la sauvegarde.');
+  };
+  rd.readAsText(f);
+};
+
+/* ---------- exports ---------- */
+function needData(){if(!S.emps.length){msg('msgExp','err','Aucune donnée à exporter.');return false}return true}
+function fileBase(){var c=slug($('fClient').value)||'organigramme';return 'organigramme-'+c+'-'+($('fDate').value||todayIso())}
+function svgToCanvas(svgStr,scale){
+  return new Promise(function(res,rej){
+    var img=new Image();
+    img.onload=function(){var c=document.createElement('canvas');c.width=Math.round(SW*scale);c.height=Math.round(SH*scale);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);res(c)};
+    img.onerror=function(){rej(new Error('rendu image impossible'))};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgStr);
+  });
+}
+function exportPages(){return buildDoc({plain:true}).pages.map(function(p){return sheetString(p)})}
+$('xPdf').onclick=function(){
+  if(!needData())return;
+  if(!window.jspdf){msg('msgExp','warn','Le module PDF n\'a pas pu se charger (connexion). Utilisez l\'export image (PNG).');return}
+  var pages=exportPages(),jsPDF=window.jspdf.jsPDF,doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a3',compress:true}),chain=Promise.resolve();
+  pages.forEach(function(svg,i){chain=chain.then(function(){return svgToCanvas(svg,1.125).then(function(cv){if(i)doc.addPage('a3','landscape');doc.addImage(cv.toDataURL('image/png'),'PNG',0,0,420,297,undefined,'FAST')})})});
+  chain.then(function(){
+    doc.setProperties({title:($('fTitre').value||'Organigramme')+' '+($('fClient').value||'')});
+    doc.save(fileBase()+'.pdf');
+    msg('msgExp','','PDF A3 généré ('+pages.length+' page'+(pages.length>1?'s':'')+') : '+fileBase()+'.pdf');
+  }).catch(function(e){console.error(e);msg('msgExp','err','Génération du PDF impossible. Essayez l\'export image.')});
+};
+$('xPng').onclick=function(){
+  if(!needData())return;
+  var pages=exportPages(),chain=Promise.resolve();
+  pages.forEach(function(svg,i){chain=chain.then(function(){return svgToCanvas(svg,1.125).then(function(cv){return new Promise(function(res){cv.toBlob(function(b){download(b,fileBase()+(pages.length>1?'-page'+(i+1):'')+'.png');setTimeout(res,300)})})})})});
+  chain.then(function(){msg('msgExp','',pages.length>1?pages.length+' images générées (une par page).':'Image générée.')}).catch(function(){msg('msgExp','err','Génération de l\'image impossible.')});
+};
+function listRows(){
+  var rows=[['Nom','Prénom','Manager (N+1) déclaré','Manager retenu','Poste','Hiérarchie','Famille de métiers','Niveau','Équipe directe','Équipe totale','Statut du lien manager']];
+  var lab={none:'Sommet',exact:'Identifié',manual:'Confirmé',fuzzy:'Approché (à confirmer)',absent:'Introuvable',homonyme:'Homonyme',ignored:'Ignoré'};
+  var tree=LAST.tree;
+  S.emps.forEach(function(e){var m=e.mgrId?byId(e.mgrId):null;rows.push([e.nom,e.prenom,e.mgrLabel,m?fullName(m):'',e.poste,e.hier,e.fam,(e.depth||0)+1,(tree.kids[e.id]||[]).length,e.desc||0,lab[e.mgrStatus]||'']);});
+  return rows;
+}
+$('xCsv').onclick=function(){if(!needData())return;download(toCsv(listRows()),fileBase()+'-liste.csv');msg('msgExp','','Liste enrichie exportée (niveau, taille d\'équipe, statut du lien manager).')};
+$('xJson').onclick=function(){if(!needData())return;download(new Blob([JSON.stringify(buildSave(),null,2)],{type:'application/json'}),fileBase()+'-sauvegarde.json');msg('msgExp','','Sauvegarde exportée.')};
+
+/* ---------- modification en ligne ---------- */
+var editId=null;
+function hierOptions(cur){
+  var vals=['N'];for(var k=1;k<=8;k++)vals.push('N-'+k);
+  S.emps.forEach(function(e){if(e.hier&&vals.indexOf(e.hier)<0)vals.push(e.hier)});
+  if(cur&&vals.indexOf(cur)<0)vals.push(cur);
+  return vals.map(function(v){return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'}).join('');
+}
+function openEdit(id){
+  var e=byId(id);if(!e)return;editId=id;
+  var others=S.emps.filter(function(x){return x!==e}).sort(function(a,b){return a.nom.localeCompare(b.nom,'fr')});
+  var cur=e.mgrId?byId(e.mgrId):null;
+  $('edName').textContent=displayName(e);
+  $('edPoste').value=e.poste;
+  $('edHier').innerHTML=hierOptions(e.hier);
+  $('edMgr').innerHTML='<option value="">Aucun (sommet de l\'organisation)</option>'+others.map(function(x){return '<option value="'+x.id+'"'+(cur===x?' selected':'')+'>'+esc(displayName(x))+(x.poste?' · '+esc(trunc(x.poste,34)):'')+'</option>'}).join('');
+  if(e.mgrLabel&&!cur)$('edMgr').insertAdjacentHTML('afterbegin','<option value="__keep" selected>'+esc(e.mgrLabel)+' (non identifié)</option>');
+  var ch=changesOf(e);
+  $('edOrig').innerHTML=ch.length?'Valeurs d\'origine : '+ch.map(function(c){return esc(c[0])+' « '+esc(c[1]||'vide')+' »'}).join(', ')+'.':'';
+  $('edRevert').style.display=ch.length?'inline-block':'none';
+  $('editor').classList.add('on');
+  setTimeout(function(){try{$('edPoste').focus()}catch(x){}},30);
+}
+function closeEdit(){$('editor').classList.remove('on');editId=null}
+function saveEdit(){
+  var e=byId(editId);if(!e){closeEdit();return}
+  e.poste=$('edPoste').value.trim().slice(0,160);
+  e.hier=$('edHier').value;
+  var m=$('edMgr').value;
+  if(m!=='__keep'&&m!==(e.mgrId||'')){var mg=m?byId(m):null;e.mgrLabel=mg?fullName(mg):''}
+  if(e.orig&&e.mgrLabel!==e.orig.mgr){var om=null;S.emps.forEach(function(x){if(nkey(fullName(x))===nkey(e.orig.mgr))om=x});var nm=null;S.emps.forEach(function(x){if(nkey(fullName(x))===nkey(e.mgrLabel))nm=x});if(om&&om===nm)e.mgrLabel=e.orig.mgr}
+  S.isExample=S.isExample&&false;
+  closeEdit();render();toast('Modification enregistrée sur la planche');
+}
+$('frame').addEventListener('click',function(ev){var g=ev.target.closest&&ev.target.closest('[data-id]');if(g)openEdit(g.getAttribute('data-id'))});
+$('edSave').onclick=saveEdit;
+$('edCancel').onclick=closeEdit;
+$('edX').onclick=closeEdit;
+$('edRevert').onclick=function(){var e=byId(editId);if(e&&e.orig){e.poste=e.orig.poste;e.hier=e.orig.hier;e.mgrLabel=e.orig.mgr}closeEdit();render();toast('Valeurs d\'origine rétablies')};
+$('editor').addEventListener('keydown',function(ev){if(ev.key==='Escape')closeEdit();if(ev.key==='Enter'&&ev.target.tagName!=='SELECT'){ev.preventDefault();saveEdit()}});
+$('editor').addEventListener('click',function(ev){if(ev.target===$('editor'))closeEdit()});
+
+function renderChanges(){
+  var list=S.emps.filter(function(e){return changesOf(e).length});
+  $('chgCount').textContent=list.length?list.length+' personne'+(list.length>1?'s':'')+' modifiée'+(list.length>1?'s':''):'Aucune modification';
+  $('chgList').innerHTML=list.map(function(e){return '<li><a data-ed="'+e.id+'">'+esc(displayName(e))+'</a> : '+changesOf(e).map(function(c){return esc(c[0])+' « '+esc(c[1]||'vide')+' » → « '+esc(c[2]||'vide')+' »'}).join(' ; ')+'</li>'}).join('');
+  $('chgActions').style.display=list.length?'flex':'none';
+}
+$('chgList').addEventListener('click',function(ev){var a=ev.target.closest('[data-ed]');if(a)openEdit(a.getAttribute('data-ed'))});
+$('chgReset').onclick=function(){
+  if(!confirm('Annuler toutes les modifications et revenir au répertoire importé ?'))return;
+  S.emps.forEach(function(e){if(e.orig){e.poste=e.orig.poste;e.hier=e.orig.hier;e.mgrLabel=e.orig.mgr}});render();
+};
+function exportRepertoire(){
+  if(!needData())return;
+  if(!window.XLSX){msg('msgExp','warn','Le module Excel n\'a pas pu se charger. Utilisez la liste enrichie (CSV).');return}
+  var rows=[['Répertoire des salariés'],['Nom','Prénom','Manager (N+1)','Poste','Hiérarchie','Famille de métiers']];
+  S.emps.forEach(function(e){rows.push([e.nom,e.prenom,e.mgrLabel||'-',e.poste,e.hier,e.fam])});
+  var wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:20},{wch:16},{wch:26},{wch:40},{wch:12},{wch:20}];
+  XLSX.utils.book_append_sheet(wb,ws,'Répertoire');
+  var ch=[['Personne','Champ','Ancienne valeur','Nouvelle valeur','Date']],d=longFr($('fDate').value||todayIso());
+  S.emps.forEach(function(e){changesOf(e).forEach(function(c){ch.push([fullName(e),c[0],c[1],c[2],d])})});
+  var wc=XLSX.utils.aoa_to_sheet(ch);wc['!cols']=[{wch:26},{wch:16},{wch:34},{wch:34},{wch:18}];XLSX.utils.book_append_sheet(wb,wc,'Modifications');
+  var name='repertoire-salaries-'+(slug($('fClient').value)||'organigramme')+'-'+($('fDate').value||todayIso())+'.xlsx';
+  download(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name);
+  msg('msgExp','','Répertoire mis à jour exporté : '+esc(name)+'. Il remplace l\'ancien fichier pour la prochaine mise à jour ; l\'onglet « Modifications » garde la trace des changements.');
+}
+$('chgExport').onclick=exportRepertoire;
+$('xRep').onclick=exportRepertoire;
+
+$('fDate').value=todayIso();
+window.__spe={S:S,render:render,extract:extract,parseCsv:parseCsv,decodeText:decodeText,detectColumns:detectColumns,validateSave:validateSave,applySave:applySave,buildSave:buildSave,loadExample:loadExample,buildSheet:buildSheet,openEdit:openEdit,saveEdit:saveEdit,changesOf:changesOf,exportRepertoire:exportRepertoire,buildDoc:buildDoc,pickHeader:pickHeader,sheetString:sheetString,listRows:listRows,readFile:readFile,newEmp:newEmp,get LAST(){return LAST}};
+render();
+})();
+</script>
+</body>
+</html>
