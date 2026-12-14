@@ -264,6 +264,14 @@ svg.mini{width:300px;flex:none;background:#fff;border-radius:6px;padding:10px;bo
 .m-suivi .plan.after{background:#F7EEDD;color:#6B4A18}
 .m-suivi .toplan{color:#8C2F39;font-weight:600;font-size:12.5px}
 .m-suivi table.mgrt tr.r{cursor:pointer}.m-suivi table.mgrt tr.r:hover td{background:#F7F5EF}
+.vtab{width:100%;border-collapse:collapse;font-size:13.5px}
+.vtab th,.vtab td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:middle}
+.vtab th{font-size:12px;color:var(--muted);font-weight:600}
+.vtab .row{gap:6px}
+.vtag{display:inline-block;font:600 11px var(--sans);border-radius:99px;padding:2px 8px;background:#E3EAF3;color:#23476A;margin-left:6px}
+.vdiff{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:13.5px}
+.vdiff h4{font-size:14px;color:var(--navy);margin:10px 0 4px}.vdiff h4:first-child{margin-top:0}
+.vdiff ul{margin:0 0 0 18px}
 .warnbar{margin-top:18px;display:flex;gap:14px;align-items:center;background:#FFF4E0;border:2px solid #D9822B;border-radius:6px;padding:14px 18px;font-size:13.5px;color:#4A3410}
 .warnbar .wi{flex:none;width:34px;height:34px;border-radius:50%;background:#D9822B;color:#fff;font:800 20px var(--sans);display:flex;align-items:center;justify-content:center}
 .warnbar .wt{flex:1}.warnbar .wt b{display:block;font-size:14.5px;color:#7A3E00;margin-bottom:2px}
@@ -367,6 +375,17 @@ svg.mini{width:300px;flex:none;background:#fff;border-radius:6px;padding:10px;bo
     </div>
     <p class="sub" style="margin-top:8px">Le PDF est une image haute définition (300 points par pouce) : le texte n'y est pas sélectionnable. La sauvegarde contient les noms et postes, à conserver selon votre politique RGPD.</p>
     <div class="msg" id="msgExp"></div>
+  </section>
+
+  <section class="card" id="verCard" hidden>
+    <h2>6. Historique des versions</h2>
+    <p class="sub">Chaque version de l'organigramme est conservée sur cet ordinateur. Une version est créée automatiquement avant chaque nouvel import et à chaque export PDF. Vous pouvez aussi en enregistrer une à tout moment, la comparer avec l'organigramme actuel ou la rouvrir.</p>
+    <div class="row" style="margin-top:12px">
+      <input type="text" id="verLabel" placeholder="Nom de la version (ex. Organigramme validé CODIR)" style="max-width:420px">
+      <button class="btn pri" type="button" id="verSave">Enregistrer la version actuelle</button>
+    </div>
+    <div class="tw" style="margin-top:14px"><table class="vtab" id="verTbl"></table></div>
+    <div id="verDiff"></div>
   </section>
 </main>
 </div>
@@ -1650,6 +1669,7 @@ function finishImport(res){
   if(!res.rows.length){msg('msgData','err','Aucune personne exploitable dans ce fichier.');return}
   if(res.rows.length>1500){msg('msgData','err','Plus de 1 500 lignes : découpez le fichier.');return}
   if(S.emps.length&&!S.isExample&&!confirm('Remplacer l\'organigramme actuel par le contenu du fichier ?'))return;
+  if(S.emps.length&&!S.isExample&&window.__addVersion)window.__addVersion('Avant l\'import du '+new Date().toLocaleDateString('fr-FR'),true);
   S.seq=0;S.emps=res.rows.map(newEmp);markOrig(S.emps);S.overrides={};S.isExample=false;S.eppDone={};
   S.rawHeader=res.header||null;S.colmap=res.map||null;
   render();
@@ -1761,6 +1781,7 @@ $('xPdf').onclick=function(){
   chain.then(function(){
     doc.setProperties({title:($('fTitre').value||'Organigramme')+' '+($('fClient').value||'')});
     doc.save(fileBase()+'.pdf');
+    if(window.__addVersion)window.__addVersion('PDF exporté : '+($('fTitre').value||'Organigramme')+' du '+longFr($('fDate').value||todayIso()),true);
     msg('msgExp','','PDF A3 généré ('+pages.length+' page'+(pages.length>1?'s':'')+') : '+fileBase()+'.pdf');
   }).catch(function(e){console.error(e);msg('msgExp','err','Génération du PDF impossible. Essayez l\'export image.')});
 };
@@ -1968,10 +1989,10 @@ $('doneSave').onclick=function(){
 $('fDate').value=todayIso();
 window.__spe={S:S,render:render,extract:extract,parseCsv:parseCsv,decodeText:decodeText,detectColumns:detectColumns,validateSave:validateSave,applySave:applySave,buildSave:buildSave,loadExample:loadExample,buildSheet:buildSheet,exportSuivi:exportSuivi,goTab:goTab,feedSuivi:feedSuivi,eppMap:eppMap,openEdit:openEdit,saveEdit:saveEdit,changesOf:changesOf,exportRepertoire:exportRepertoire,buildDoc:buildDoc,pickHeader:pickHeader,sheetString:sheetString,listRows:listRows,readFile:readFile,newEmp:newEmp,get LAST(){return LAST}};
 /* ---------- enregistrement automatique sur cet ordinateur ---------- */
-var SAVE_KEY='organigramme-spe-v1',saveT=null,restoring=false;
+var SAVE_KEY='organigramme-spe-v1',saveT=null,restoring=false,VERS=[];
 function snapshot(){
   var T=window.EPP?EPP.ST:null;
-  return {v:1,savedAt:new Date().toISOString(),
+  return {v:1,savedAt:new Date().toISOString(),versions:VERS,
     doc:{client:$('fClient').value,date:$('fDate').value,titre:$('fTitre').value},
     opts:{mode:$('oMode').value,color:$('oColor').value,pages:$('oPages').value,sort:$('oSort').value},
     org:S.emps.length&&!S.isExample?{emps:S.emps.map(function(e){return{nom:e.nom,prenom:e.prenom,mgr:e.mgrLabel,poste:e.poste,hier:e.hier,fam:e.fam,orig:e.orig||null,raw:e.raw||null}}),
@@ -1983,7 +2004,7 @@ function saveNow(){
   if(restoring)return;
   try{
     var snap=snapshot();
-    if(!snap.org&&!snap.epp){localStorage.removeItem(SAVE_KEY);return}
+    if(!snap.org&&!snap.epp&&!VERS.length){localStorage.removeItem(SAVE_KEY);return}
     var js=JSON.stringify(snap);
     localStorage.setItem(SAVE_KEY,js);
     if(localStorage.getItem(SAVE_KEY)!==js)throw new Error('vérification');
@@ -2001,6 +2022,7 @@ function restore(){
 function applySnap(d,label){
   if(!d||d.v!==1)return false;
   restoring=true;
+  if(Array.isArray(d.versions))VERS=d.versions;
   try{
     if(d.doc){$('fClient').value=d.doc.client||'SPE';if(d.doc.date)$('fDate').value=d.doc.date;$('fTitre').value=d.doc.titre||'Organigramme'}
     if(d.opts){['mode','color','pages','sort'].forEach(function(k){var id={mode:'oMode',color:'oColor',pages:'oPages',sort:'oSort'}[k];if(d.opts[k]&&$(id).querySelector('option[value="'+d.opts[k]+'"]'))$(id).value=d.opts[k]})}
@@ -2022,12 +2044,82 @@ function applySnap(d,label){
   msg('msgData','',label+' : '+(S.emps.length?S.emps.length+' personnes dans l\'organigramme':'')+(d.epp?(S.emps.length?', ':'')+d.epp.data.length+' lignes de suivi des entretiens':'')+(when?' (dernier enregistrement le '+esc(when)+')':'')+'. Pour repartir de zéro, utilisez « Effacer les données de cet ordinateur » en bas de page.');
   return true;
 }
+/* ---------- historique des versions ---------- */
+function orgData(){
+  return {emps:S.emps.map(function(e){return{nom:e.nom,prenom:e.prenom,mgr:e.mgrLabel,poste:e.poste,hier:e.hier,fam:e.fam,orig:e.orig||null,raw:e.raw||null}}),
+    overrides:Object.keys(S.overrides).map(function(l){var o=S.overrides[l],i=S.emps.findIndex(function(e){return e.id===o});return{label:l,to:o==='__none'?'__none':i}}),
+    rawHeader:S.rawHeader||null,colmap:S.colmap||null,eppDone:S.eppDone||{}};
+}
+function loadOrg(o){
+  S.seq=0;S.emps=o.emps.map(function(x){var e=newEmp({nom:x.nom,prenom:x.prenom,mgr:x.mgr,poste:x.poste,hier:x.hier,fam:x.fam,raw:x.raw});e.orig=x.orig||{poste:e.poste,hier:e.hier,mgr:e.mgrLabel};return e});
+  S.overrides={};(o.overrides||[]).forEach(function(v){if(v.to==='__none')S.overrides[v.label]='__none';else if(S.emps[v.to])S.overrides[v.label]=S.emps[v.to].id});
+  S.rawHeader=o.rawHeader||null;S.colmap=o.colmap||null;S.eppDone=o.eppDone||{};S.isExample=false;S.selected=null;
+}
+var MAXV=40;
+function addVersion(label,auto){
+  if(!S.emps.length||S.isExample)return null;
+  var v={id:'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),at:new Date().toISOString(),label:String(label||'').slice(0,120)||'Version du '+longFr($('fDate').value||todayIso()),auto:!!auto,
+    doc:{client:$('fClient').value,date:$('fDate').value,titre:$('fTitre').value},n:S.emps.length,org:orgData()};
+  VERS.unshift(v);
+  var autos=VERS.filter(function(x){return x.auto});
+  while(VERS.length>MAXV&&autos.length){var last=autos.pop();VERS.splice(VERS.indexOf(last),1)}
+  renderVersions();saveNow();return v;
+}
+function personMap(emps,resolveFn){var m={};emps.forEach(function(e){m[nkey((e.prenom+' '+e.nom).trim())]=e});return m}
+function diffWith(v){
+  var oldE=v.org.emps,oldBy={},curBy={};
+  oldE.forEach(function(x){oldBy[nkey((x.prenom+' '+x.nom).trim())]=x});
+  S.emps.forEach(function(e){curBy[nkey(fullName(e))]=e});
+  var arr=[],dep=[],chg=[];
+  Object.keys(curBy).forEach(function(k){
+    var e=curBy[k],o=oldBy[k];
+    if(!o){arr.push(e);return}
+    var c=[];
+    if((o.poste||'')!==(e.poste||''))c.push('poste : « '+(o.poste||'vide')+' » → « '+(e.poste||'vide')+' »');
+    if((o.hier||'')!==(e.hier||''))c.push('hiérarchie : '+(o.hier||'vide')+' → '+(e.hier||'vide'));
+    if(nkey(o.mgr||'')!==nkey(e.mgrLabel||''))c.push('manager : '+(o.mgr||'aucun')+' → '+(e.mgrLabel||'aucun'));
+    if((o.fam||'')!==(e.fam||''))c.push('famille : '+(o.fam||'vide')+' → '+(e.fam||'vide'));
+    if(c.length)chg.push({e:e,c:c});
+  });
+  Object.keys(oldBy).forEach(function(k){if(!curBy[k])dep.push(oldBy[k])});
+  return{arr:arr,dep:dep,chg:chg};
+}
+function showDiff(id){
+  var v=VERS.filter(function(x){return x.id===id})[0];if(!v)return;
+  var d=diffWith(v),nm=function(x){return esc(((x.prenom||'')+' '+(x.nom||'').toUpperCase()).trim())};
+  var h='<div class="vdiff"><div class="row" style="justify-content:space-between"><b>Comparaison : « '+esc(v.label)+' » ('+new Date(v.at).toLocaleDateString('fr-FR')+') → organigramme actuel</b><button class="btn sm" type="button" id="verDiffX">Fermer</button></div>';
+  if(!d.arr.length&&!d.dep.length&&!d.chg.length)h+='<p style="margin-top:8px">Aucune différence.</p>';
+  if(d.arr.length)h+='<h4>Arrivées ('+d.arr.length+')</h4><ul>'+d.arr.map(function(e){return '<li>'+esc(displayName(e))+(e.poste?' · '+esc(e.poste):'')+'</li>'}).join('')+'</ul>';
+  if(d.dep.length)h+='<h4>Départs ('+d.dep.length+')</h4><ul>'+d.dep.map(function(x){return '<li>'+nm(x)+(x.poste?' · '+esc(x.poste):'')+'</li>'}).join('')+'</ul>';
+  if(d.chg.length)h+='<h4>Changements ('+d.chg.length+')</h4><ul>'+d.chg.map(function(z){return '<li><b>'+esc(displayName(z.e))+'</b> : '+esc(z.c.join(' ; '))+'</li>'}).join('')+'</ul>';
+  h+='</div>';
+  $('verDiff').innerHTML=h;$('verDiffX').onclick=function(){$('verDiff').innerHTML=''};
+  try{$('verDiff').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+}
+function renderVersions(){
+  var card=$('verCard');if(!card)return;
+  card.hidden=!(S.emps.length||VERS.length);
+  $('verTbl').innerHTML=VERS.length?'<thead><tr><th>Date</th><th>Version</th><th>Personnes</th><th>Actions</th></tr></thead><tbody>'+VERS.map(function(v){return '<tr><td class="mono">'+new Date(v.at).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</td><td><b>'+esc(v.label)+'</b>'+(v.auto?'<span class="vtag">automatique</span>':'')+'</td><td class="mono">'+v.n+'</td><td><div class="row"><button class="btn sm" type="button" data-vdiff="'+v.id+'">Comparer avec l\'actuel</button><button class="btn sm" type="button" data-vopen="'+v.id+'">Rouvrir</button><button class="btn sm" type="button" data-vdel="'+v.id+'">Supprimer</button></div></td></tr>'}).join('')+'</tbody>':'<tbody><tr><td style="color:var(--muted);padding:10px 0">Aucune version enregistrée pour l\'instant.</td></tr></tbody>';
+}
+$('verSave').onclick=function(){if(!S.emps.length||S.isExample){toast('Importez d\'abord un répertoire');return}var v=addVersion($('verLabel').value,false);$('verLabel').value='';if(v)toast('Version enregistrée : '+v.label)};
+$('verTbl').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var id=b.getAttribute('data-vdiff')||b.getAttribute('data-vopen')||b.getAttribute('data-vdel');var v=VERS.filter(function(x){return x.id===id})[0];if(!v)return;
+  if(b.hasAttribute('data-vdiff')){if(!S.emps.length){toast('Aucun organigramme actuel à comparer');return}showDiff(id);return}
+  if(b.hasAttribute('data-vdel')){if(!confirm('Supprimer définitivement la version « '+v.label+' » ?'))return;VERS.splice(VERS.indexOf(v),1);renderVersions();saveNow();return}
+  if(b.hasAttribute('data-vopen')){
+    if(!confirm('Rouvrir la version « '+v.label+' » ? L\'organigramme actuel sera d\'abord enregistré comme version, rien n\'est perdu.'))return;
+    addVersion('Avant retour à « '+v.label+' »',true);
+    loadOrg(v.org);if(v.doc){$('fClient').value=v.doc.client||'SPE';if(v.doc.date)$('fDate').value=v.doc.date;$('fTitre').value=v.doc.titre||'Organigramme'}
+    render(true);$('verDiff').innerHTML='';msg('msgExp','','Version « '+esc(v.label)+' » rouverte. Elle est maintenant l\'organigramme en cours.');toast('Version rouverte');
+  }
+});
 function wipe(){
   if(!confirm('Effacer toutes les données enregistrées dans ce navigateur (organigramme, modifications, suivi des entretiens) ?'))return;
   try{localStorage.removeItem(SAVE_KEY)}catch(err){}
   restoring=true;location.reload();
 }
-var _render=render;render=function(fit){_render(fit);scheduleSave()};
+var _render=render;render=function(fit){_render(fit);renderVersions();scheduleSave()};
 HUB.on('suivi',scheduleSave);
 ['fClient','fDate','fTitre'].forEach(function(id){$(id).addEventListener('input',scheduleSave)});
 window.addEventListener('beforeunload',function(){if(!restoring){clearTimeout(saveT);saveNow()}});
@@ -2099,7 +2191,7 @@ updateFsUi();
   var wa=XLSX.utils.aoa_to_sheet(aide);wa['!cols']=[{wch:34},{wch:48}];XLSX.utils.book_append_sheet(wb,wa,'Aide');
   download(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'trame-suivi-epp.xlsx');
 };})();
-window.__spe.saveNow=saveNow;window.__spe.applySnap=applySnap;window.__spe.restore=restore;window.__spe.SAVE_KEY=SAVE_KEY;
+window.__addVersion=addVersion;window.__spe.saveNow=saveNow;window.__spe.VERS=function(){return VERS};window.__spe.addVersion=addVersion;window.__spe.diffWith=diffWith;window.__spe.applySnap=applySnap;window.__spe.restore=restore;window.__spe.SAVE_KEY=SAVE_KEY;
 if(!restore())render();
 })();
 </script>
