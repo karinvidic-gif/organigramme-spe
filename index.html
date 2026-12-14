@@ -474,6 +474,11 @@ svg.mini{width:300px;flex:none;background:#fff;border-radius:6px;padding:10px;bo
     <div class="card" style="margin:0"><h3>Échéances des 12 prochains mois</h3><div class="tl" id="s_timeline"></div></div>
   </div>
   <div class="card"><h3>Plan d'action par manager</h3><p class="sub" style="margin:-4px 0 10px">Qui a le plus d'entretiens à tenir, et combien restent à planifier. Cliquez sur un manager pour voir sa liste.</p><div class="tw"><table class="data mgrt" id="s_mgrTbl"></table></div></div>
+  <div class="card" id="s_formCard">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Salariés à former en priorité</h3><button class="btn sm noprint" id="s_btnFormCSV" type="button">Exporter la liste (CSV)</button></div>
+    <p class="sub" style="margin:6px 0 12px">Salariés exposés à l'abondement correctif de 3 000 € : état des lieux des 8 ans dû et entretiens en retard. Une seule formation non obligatoire suivie sur la période suffit à écarter l'abondement (conditions cumulatives). Indiquez ici ce que vous savez, la liste se met à jour.</p>
+    <div class="tw"><table class="data" id="s_formTbl"></table></div>
+  </div>
   <div class="card"><h3>Par service</h3><div id="s_serviceBars"></div></div>
 
   <div class="card">
@@ -700,7 +705,7 @@ function autoMap(headers){
 }
 
 /* ---------- Données ---------- */
-var ST={over:{},plan:{},overE:{},headers:[],data:[],map:{},emps:[],ev:[],view:[],S:null,sort:{k:'prio',dir:1},shown:80,open:{},src:'',quality:{}};
+var ST={over:{},plan:{},overE:{},form:{},headers:[],data:[],map:{},emps:[],ev:[],view:[],S:null,sort:{k:'prio',dir:1},shown:80,open:{},src:'',quality:{}};
 
 function cell(row,k){var i=ST.map[k];return i==null?'':row[i]}
 function yesNo(v){var s=norm(v);if(/^(oui|o|yes|y|1|x|vrai|true)$/.test(s))return true;if(/^(non|n|no|0|faux|false)$/.test(s))return false;return null}
@@ -724,6 +729,7 @@ function buildEmployees(S){
     if(!nom&&!pre&&!mat&&rec.entree==null&&rec.naiss==null){q.vides++;return}
     if(rec.sortie!=null&&rec.sortie<S.ref){q.sorties++;return}
     if(ST.plan[idx]!==undefined)rec.plan=ST.plan[idx];
+    rec.formOver=ST.form[idx];
     if(ST.overE[idx]!=null&&(rec.etat==null||ST.overE[idx]>rec.etat))rec.etat=ST.overE[idx];
     if(rec.epp!=null&&rec.entree!=null&&rec.epp===rec.entree){rec.epp=null;rec.eppConv=true;q.conv=(q.conv||0)+1}
     if(rec.eppr!=null&&(rec.epp==null||rec.eppr>rec.epp)){rec.epp=rec.eppr;rec.eppConv=false}
@@ -731,7 +737,7 @@ function buildEmployees(S){
     rec.service=String(cell(r,'service')||'').trim()||'Non renseigné';
     rec.mgr=String(cell(r,'mgr')||'').trim()||(HUB.mgrOf?HUB.mgrOf(nom+' '+pre):'')||'Non renseigné';
     rec.motif=norm(cell(r,'motif'));
-    rec.formation=yesNo(cell(r,'formation'));
+    rec.formation=rec.formOver!==undefined?rec.formOver:yesNo(cell(r,'formation'));
     emps.push(rec);
   });
   emps.forEach(function(e,i){
@@ -880,6 +886,9 @@ function render(){
   var M={};ST.ev.forEach(function(x){var m=M[x.e.mgr]||(M[x.e.mgr]={n:0,p1:0,late:0,soon:0,plan:0,todo:0});m.n++;if(x.prio<=2)m.p1++;if(x.status==='late')m.late++;if(x.status==='soon')m.soon++;if(x.plan!=null)m.plan++;if(x.plan==null&&(x.status==='late'||x.status==='soon'))m.todo++});
   var mk=Object.keys(M).sort(function(a,b){return M[b].p1-M[a].p1||M[b].todo-M[a].todo||M[b].late-M[a].late||a.localeCompare(b,'fr')});
   $('mgrTbl').innerHTML='<thead><tr><th>Manager</th><th>Équipe suivie</th><th>Urgents et élevés</th><th>En retard</th><th>Sous '+S.alert+' j</th><th>Déjà planifiés</th><th>Reste à planifier</th></tr></thead><tbody>'+mk.map(function(n){var m=M[n];return '<tr class="r" data-mgr="'+esc(n)+'"><td><b>'+esc(n)+'</b></td><td class="mono">'+m.n+'</td><td class="mono">'+(m.p1?'<span class="prio p1">'+m.p1+'</span>':'0')+'</td><td class="mono">'+m.late+'</td><td class="mono">'+m.soon+'</td><td class="mono">'+m.plan+'</td><td class="mono"><b>'+m.todo+'</b></td></tr>'}).join('')+'</tbody>';
+  var F=ST.ev.filter(function(x){return x.cpf}).sort(function(a,b){return ((a.cpf==='risk'?0:1)-(b.cpf==='risk'?0:1))||((b.sen||0)-(a.sen||0))||a.e.name.localeCompare(b.e.name,'fr')});
+  var etatDue=function(x){var o=x.obl.filter(function(z){return z.t==='etat'})[0];return o&&o.due!=null?fmt(o.due):'à justifier'};
+  $('formTbl').innerHTML=F.length?'<thead><tr><th>Salarié</th><th>Manager</th><th>Ancienneté</th><th>État des lieux</th><th>Formation non obligatoire</th><th class="noprint">Mettre à jour</th></tr></thead><tbody>'+F.map(function(x){return '<tr><td><b>'+esc(x.e.name)+'</b><div class="sm2">'+esc(x.e.service)+'</div></td><td>'+esc(x.e.mgr)+'</td><td class="mono">'+(x.sen==null?'':x.sen+' ans')+'</td><td class="mono">'+etatDue(x)+'</td><td>'+(x.cpf==='risk'?'<span class="prio p1">Aucune</span>':'<span class="prio p5">Non renseignée</span>')+'</td><td class="noprint"><div class="row" style="gap:6px"><button class="btn sm" type="button" data-form="'+x.e.idx+'" data-v="1">A suivi une formation</button>'+(x.cpf==='risk'?'':'<button class="btn sm" type="button" data-form="'+x.e.idx+'" data-v="0">Aucune formation</button>')+'</div></td></tr>'}).join('')+'</tbody>':'<tbody><tr><td style="padding:16px;color:var(--muted)">Aucun salarié exposé à l\'abondement selon les données actuelles.</td></tr></tbody>';
   var ms=$('fMgr'),mc=ms.value;
   ms.innerHTML='<option value="">Tous les managers</option>'+Object.keys(M).sort(function(a,b){return a.localeCompare(b,'fr')}).map(function(n){return '<option>'+esc(n)+'</option>'}).join('');
   ms.value=M[mc]?mc:'';
@@ -978,7 +987,7 @@ function ingest(rows,name){
   rows=rows.filter(function(r){return r.some(function(c){return String(c==null?'':c).trim()!==''})});
   if(rows.length<2){toast('Aucune donnée exploitable dans ce fichier.');return}
   ST.headers=rows[0].map(function(c){return String(c==null?'':c).trim()});
-  ST.data=rows.slice(1);ST.src=name;ST.map=autoMap(ST.headers);ST.open={};ST.over={};ST.plan={};ST.overE={};ST.shown=80;
+  ST.data=rows.slice(1);ST.src=name;ST.map=autoMap(ST.headers);ST.open={};ST.over={};ST.plan={};ST.overE={};ST.form={};ST.shown=80;
   ST.sort={k:'prio',dir:1};
   $('fSearch').value='';$('fStatus').value='';$('fType').value='';$('fService').value='';$('fMgr').value='';
   renderMapping();
@@ -1099,6 +1108,8 @@ $('kpis').addEventListener('click',function(e){var b=e.target.closest('[data-st]
 $('tbl').querySelector('thead').addEventListener('click',function(e){var th=e.target.closest('th[data-k]');if(!th)return;var k=th.getAttribute('data-k');ST.sort=(ST.sort.k===k)?{k:k,dir:-ST.sort.dir}:{k:k,dir:1};renderTable()});
 $('tbody').addEventListener('click',function(e){var pb=e.target.closest('[data-prep]');if(pb){prep(+pb.getAttribute('data-prep'));return}var pp=e.target.closest('[data-plan]');if(pp){var ix=+pp.getAttribute('data-plan'),xx=ST.ev.filter(function(v){return v.e.idx===ix})[0];if(xx&&HUB.startPlan)HUB.startPlan({idx:ix,name:xx.e.name,plan:xx.plan,next:xx.next});return}var tr=e.target.closest('tr.r');if(!tr)return;var x=ST.view[+tr.getAttribute('data-i')];if(!x)return;var id=x.e.idx;if(ST.open[id])delete ST.open[id];else ST.open[id]=1;renderTable()});
 $('btnMore').addEventListener('click',function(){ST.shown+=80;renderTable()});
+$('formTbl').addEventListener('click',function(e){var b=e.target.closest('[data-form]');if(!b)return;ST.form[+b.getAttribute('data-form')]=b.getAttribute('data-v')==='1';recompute();toast(b.getAttribute('data-v')==='1'?'Formation enregistrée : exposition écartée':'Absence de formation enregistrée')});
+$('btnFormCSV').addEventListener('click',function(){var r=[['Salarié','Manager','Service','Ancienneté (ans)','Échéance état des lieux','Formation non obligatoire']];ST.ev.filter(function(x){return x.cpf}).forEach(function(x){var o=x.obl.filter(function(z){return z.t==='etat'})[0];r.push([x.e.name,x.e.mgr,x.e.service,x.sen==null?'':x.sen,o&&o.due!=null?fmt(o.due):'à justifier',x.cpf==='risk'?'Aucune':'Non renseignée'])});download('salaries-a-former-'+isoDate(ST.S.ref)+'.csv','\ufeff'+r.map(function(x){return x.map(csvCell).join(';')}).join('\r\n'),'text/csv;charset=utf-8')});
 $('mgrTbl').addEventListener('click',function(e){var tr=e.target.closest('[data-mgr]');if(!tr)return;$('fMgr').value=tr.getAttribute('data-mgr');$('fStatus').value='';ST.sort={k:'prio',dir:1};ST.shown=80;renderTable();$('tbl').scrollIntoView({behavior:'smooth',block:'start'})});
 $('btnCSV').addEventListener('click',exportCSV);
 $('btnCopy').addEventListener('click',copyTSV);
@@ -1887,6 +1898,7 @@ function exportSuivi(){
   if(col==null&&Object.keys(T.over).length){col=head.length;head.push('Date EPP réalisé')}
   if(pcol==null&&Object.keys(T.plan).some(function(k){return T.plan[k]!=null})){pcol=head.length;head.push('Date EPP planifié')}
   if(ecol==null&&Object.keys(T.overE).length){ecol=head.length;head.push('Date dernier état des lieux')}
+  var fcol=T.map.formation!=null?T.map.formation:null;if(fcol==null&&Object.keys(T.form).length){fcol=head.length;head.push('Formation non obligatoire suivie')}
   var dcols=head.map(function(h){return /date|echeance/.test(norm(h))});
   var rows=[head];
   T.data.forEach(function(r,i){
@@ -1895,6 +1907,7 @@ function exportSuivi(){
     if(T.over[i]!=null&&col!=null)o[col]=T.over[i]/864e5+25569;
     if(pcol!=null&&T.plan[i]!==undefined)o[pcol]=T.plan[i]==null?'':T.plan[i]/864e5+25569;
     if(ecol!=null&&T.overE[i]!=null)o[ecol]=T.overE[i]/864e5+25569;
+    if(fcol!=null&&T.form[i]!==undefined)o[fcol]=T.form[i]?'Oui':'Non';
     rows.push(o);
   });
   var ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=head.map(function(){return{wch:16}});
@@ -1964,7 +1977,7 @@ function snapshot(){
     org:S.emps.length&&!S.isExample?{emps:S.emps.map(function(e){return{nom:e.nom,prenom:e.prenom,mgr:e.mgrLabel,poste:e.poste,hier:e.hier,fam:e.fam,orig:e.orig||null,raw:e.raw||null}}),
       overrides:Object.keys(S.overrides).map(function(l){var o=S.overrides[l],i=S.emps.findIndex(function(e){return e.id===o});return{label:l,to:o==='__none'?'__none':i}}),
       rawHeader:S.rawHeader||null,colmap:S.colmap||null,eppDone:S.eppDone||{}}:null,
-    epp:T&&T.data&&T.data.length?{headers:T.headers,data:T.data,map:T.map,over:T.over,plan:T.plan,overE:T.overE,src:T.src}:null};
+    epp:T&&T.data&&T.data.length?{headers:T.headers,data:T.data,map:T.map,over:T.over,plan:T.plan,overE:T.overE,form:T.form,src:T.src}:null};
 }
 function saveNow(){
   if(restoring)return;
@@ -1999,7 +2012,7 @@ function applySnap(d,label){
     if(d.epp&&window.EPP){
       HUB.quiet=true;
       EPP.ingest([d.epp.headers].concat(d.epp.data),d.epp.src||'Fichier de suivi');
-      EPP.ST.map=d.epp.map||EPP.ST.map;EPP.ST.over=d.epp.over||{};EPP.ST.plan=d.epp.plan||{};EPP.ST.overE=d.epp.overE||{};
+      EPP.ST.map=d.epp.map||EPP.ST.map;EPP.ST.over=d.epp.over||{};EPP.ST.plan=d.epp.plan||{};EPP.ST.overE=d.epp.overE||{};EPP.ST.form=d.epp.form||{};
       EPP.recompute();HUB.quiet=false;
     }
   }catch(err){console.error(err)}
