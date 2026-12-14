@@ -257,6 +257,15 @@ svg.mini{width:300px;flex:none;background:#fff;border-radius:6px;padding:10px;bo
 }
 
 .savebar{margin-top:26px;display:flex;flex-direction:column;gap:10px;align-items:center;font-size:13px;color:#3A4256;background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px}
+.warnbar{margin-top:18px;display:flex;gap:14px;align-items:center;background:#FFF4E0;border:2px solid #D9822B;border-radius:6px;padding:14px 18px;font-size:13.5px;color:#4A3410}
+.warnbar .wi{flex:none;width:34px;height:34px;border-radius:50%;background:#D9822B;color:#fff;font:800 20px var(--sans);display:flex;align-items:center;justify-content:center}
+.warnbar .wt{flex:1}.warnbar .wt b{display:block;font-size:14.5px;color:#7A3E00;margin-bottom:2px}
+.warnbar .wt span{display:block}
+.warnbar #warnState{margin-top:4px;font-weight:700}
+.warnbar .wb{display:flex;flex-direction:column;gap:6px;flex:none}
+.warnbar.safe{background:#EEF4EC;border-color:#4A6741;color:#2D4527}
+.warnbar.safe .wi{background:#4A6741}.warnbar.safe .wt b{color:#2D4527}
+@media(max-width:800px){.warnbar{flex-direction:column;align-items:flex-start}.warnbar .wb{flex-direction:row;flex-wrap:wrap}}
 .savestate .okk{color:var(--olive);font-weight:600}.savestate .bad{color:var(--bad);font-weight:700}
 @media(max-width:800px){.fields{grid-template-columns:1fr}.recrow{grid-template-columns:1fr}}
 </style>
@@ -274,6 +283,13 @@ svg.mini{width:300px;flex:none;background:#fff;border-radius:6px;padding:10px;bo
   <button class="tabbtn" role="tab" data-tab="org" aria-selected="true">Organigramme</button>
   <button class="tabbtn" role="tab" data-tab="epp" aria-selected="false">Entretiens professionnels <span class="bd" id="eppBadge"></span></button>
 </div></nav>
+<div class="wrap"><div class="warnbar" id="warnbar" role="note">
+  <div class="wi">!</div>
+  <div class="wt"><b>Important : votre travail est enregistré dans ce navigateur, sur cet ordinateur.</b>
+  <span>Il sera perdu en cas de navigation privée, d'effacement des données de navigation (cookies et données de site), de logiciel de nettoyage, ou si vous changez d'ordinateur ou de navigateur.</span>
+  <span id="warnState"></span></div>
+  <div class="wb"><button class="btn sm pri" type="button" id="warnFs" hidden>Enregistrer dans un fichier</button><button class="btn sm" type="button" id="warnDl">Télécharger une copie</button></div>
+</div></div>
 <div class="pane" id="pane-org">
 <div class="wrap">
   <div class="how">
@@ -1883,7 +1899,7 @@ function saveNow(){
     var js=JSON.stringify(snap);
     localStorage.setItem(SAVE_KEY,js);
     if(localStorage.getItem(SAVE_KEY)!==js)throw new Error('vérification');
-    setSaveInfo('ok','Enregistré sur cet ordinateur à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+(FS.handle&&FS.ok?' · copie à jour dans le fichier '+FS.handle.name:''));
+    updateWarn();setSaveInfo('ok','Enregistré sur cet ordinateur à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+(FS.handle&&FS.ok?' · copie à jour dans le fichier '+FS.handle.name:''));
     fileWrite(js);
   }catch(err){setSaveInfo('err','L\'enregistrement automatique a échoué dans ce navigateur. Téléchargez une copie de sauvegarde ci-contre.')}
 }
@@ -1932,7 +1948,7 @@ function setSaveInfo(kind,t){var el=$('saveInfo');if(!el)return;el.textContent=t
 /* stockage protégé contre l'effacement automatique du navigateur */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(err){}
 /* copie de sauvegarde téléchargeable / restaurable (tous navigateurs) */
-$('bkDl').onclick=function(){saveNow();var js;try{js=localStorage.getItem(SAVE_KEY)}catch(e){}js=js||JSON.stringify(snapshot());download(new Blob([js],{type:'application/json'}),'sauvegarde-organigramme-'+(slug($('fClient').value)||'spe')+'-'+todayIso()+'.json');toast('Copie de sauvegarde téléchargée')};
+$('bkDl').onclick=function(){saveNow();try{localStorage.setItem(SAVE_KEY+'-lastcopy',String(Date.now()))}catch(e){}updateWarn();var js;try{js=localStorage.getItem(SAVE_KEY)}catch(e){}js=js||JSON.stringify(snapshot());download(new Blob([js],{type:'application/json'}),'sauvegarde-organigramme-'+(slug($('fClient').value)||'spe')+'-'+todayIso()+'.json');toast('Copie de sauvegarde téléchargée')};
 $('bkUp').onclick=function(){$('bkFile').click()};
 $('bkFile').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){var d;try{d=JSON.parse(String(r.result))}catch(e){toast('Fichier de sauvegarde illisible');return}
   if(!d||d.v!==1){toast('Ce fichier n\'est pas une sauvegarde de cet outil');return}
@@ -1951,6 +1967,7 @@ function fileWrite(js){
   FS.handle.createWritable().then(function(w){return w.write(js).then(function(){return w.close()})}).catch(function(){FS.ok=false;updateFsUi()}).then(function(){fileBusy=false;if(filePending){var p=filePending;filePending=null;fileWrite(p)}});
 }
 function updateFsUi(){
+  updateWarn();
   var b=$('fsBtn');if(!b)return;
   if(!window.showSaveFilePicker){b.hidden=true;return}
   b.hidden=false;
@@ -1965,6 +1982,24 @@ $('fsBtn').onclick=function(){
   if(FS.handle&&!FS.ok){FS.handle.requestPermission({mode:'readwrite'}).then(function(p){FS.ok=(p==='granted');updateFsUi();if(FS.ok){saveNow();toast('Sauvegarde dans le fichier reprise')}});return}
   window.showSaveFilePicker({suggestedName:'sauvegarde-organigramme-'+(slug($('fClient').value)||'spe')+'.json',types:[{description:'Sauvegarde',accept:{'application/json':['.json']}}]}).then(function(h){FS.handle=h;FS.ok=true;idbSet('fileHandle',h);updateFsUi();saveNow();toast('Chaque modification sera aussi enregistrée dans '+h.name)}).catch(function(){});
 };
+function updateWarn(){
+  var wb=$('warnbar');if(!wb)return;
+  var hasFs=!!window.showSaveFilePicker,last=0;try{last=+localStorage.getItem(SAVE_KEY+'-lastcopy')||0}catch(e){}
+  var hasData=S.emps.length||(window.EPP&&EPP.ST.data&&EPP.ST.data.length);
+  $('warnFs').hidden=!hasFs||(FS.handle&&FS.ok);
+  if(FS.handle&&!FS.ok)$('warnFs').textContent='Reprendre la sauvegarde dans le fichier';else $('warnFs').textContent='Enregistrer dans un fichier';
+  var st=$('warnState'),days=last?Math.floor((Date.now()-last)/864e5):null;
+  if(FS.handle&&FS.ok){wb.classList.add('safe');st.textContent='Protection active : chaque modification est aussi enregistrée dans le fichier « '+FS.handle.name+' ».'}
+  else{wb.classList.remove('safe');
+    if(FS.handle)st.textContent='La sauvegarde dans le fichier « '+FS.handle.name+' » est en pause : cliquez sur « Reprendre » pour la réactiver.';
+    else if(!hasData)st.textContent=hasFs?'Conseil : dès votre premier import, cliquez sur « Enregistrer dans un fichier » et choisissez un dossier sauvegardé (réseau, OneDrive).':'Conseil : téléchargez une copie de sauvegarde à la fin de chaque séance de travail.';
+    else if(days===null)st.textContent='Aucune copie de sauvegarde n\'a encore été faite pour ce travail.';
+    else if(days>=7)st.textContent='Dernière copie de sauvegarde il y a '+days+' jours : pensez à en refaire une.';
+    else st.textContent='Dernière copie de sauvegarde : '+(days===0?'aujourd\'hui':'il y a '+days+' jour'+(days>1?'s':''))+'.';
+  }
+}
+$('warnFs').onclick=function(){$('fsBtn').click()};
+$('warnDl').onclick=function(){$('bkDl').click()};
 updateFsUi();
 /* modèle de fichier de suivi conforme à la trame */
 (function(){var b=$('s_btnTemplate');if(!b)return;b.textContent='Télécharger la trame Excel';b.onclick=function(ev){ev.preventDefault();ev.stopImmediatePropagation();
